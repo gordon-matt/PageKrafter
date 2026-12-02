@@ -34,7 +34,7 @@ builder.Services.AddPageKrafter(options =>
 });
 ```
 
-The editor ships the same cultures as IdentityNexus. `UsePageKrafter` reads the language cookie (then the browser's Accept-Language header), and `MapPageKrafter` maps the address the language menu posts to. A NetForge shell shows that menu in the toolbar. A host without that shell places `<LanguageMenu />` itself.
+The editor ships language packs for its interface. `UsePageKrafter` reads the language cookie (then the browser's Accept-Language header), and `MapPageKrafter` maps the address the language menu posts to. A NetForge shell shows that menu in the toolbar. A host without that shell places `<LanguageMenu />` itself.
 
 ```csharp
 app.UsePageKrafter();
@@ -227,7 +227,7 @@ Pages can store root-relative paths such as `/media/photo.jpg`. For email docume
 
 Text is stored as HTML. The inspector shows that HTML, and double-clicking the text on the page edits it in place. The inspector is too narrow for a full editor, so PageKrafter does not embed one there.
 
-If you register a rich text editor with Pickstack, the same way BlogKrafter does, a button beside the Text label opens it in a dialog. PageKrafter only asks whether an editor was registered. It does not choose TinyMCE or any other product. Without one, the button is hidden and the HTML box remains.
+If you register a rich text editor with Pickstack, a button beside the Text label opens it in a dialog. PageKrafter only asks whether an editor was registered. It does not choose TinyMCE or any other product. Without one, the button is hidden and the HTML box remains.
 
 ```csharp
 builder.Services.AddControllersWithViews();
@@ -246,7 +246,7 @@ app.MapControllers();
 <PageKrafterEditor @bind-Value="page.Json" OnSave="SaveAsync" />
 ```
 
-Put `PickstackScripts` on the page once. The editor does not load those scripts itself. A second copy starts while the first is still downloading, which is what happens once the browser has them cached, and the file manager script gives up before Pickstack exists. The page then says that no file manager is registered until the cache is cleared. BlogKrafter avoids this by loading the scripts in one place.
+Put `PickstackScripts` on the page once. The editor does not load those scripts itself. A second copy starts while the first is still downloading, which is what happens once the browser has them cached, and the file manager script gives up before Pickstack exists. The page then says that no file manager is registered until the cache is cleared. Load the scripts in one place.
 
 That needs the `Pickstack.RichTextEditor.TinyMce8` package (or another Pickstack editor). `Pickstack` itself is already referenced by `PageKrafter.Components`. Any field created with `BlockField.RichText` gets the button, not only the built-in Text block. The dialog writes HTML back as you type, and rendering still runs it through the sanitizer.
 
