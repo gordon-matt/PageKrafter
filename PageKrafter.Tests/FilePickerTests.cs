@@ -33,10 +33,7 @@ public class FilePickerTests
     }
 
     [Fact]
-    public void The_default_file_root_opens_the_whole_library()
-    {
-        Assert.Null(TestHost.Create().GetRequiredService<IFileRootProvider>().GetFileRoot());
-    }
+    public void The_default_file_root_opens_the_whole_library() => Assert.Null(TestHost.Create().GetRequiredService<IFileRootProvider>().GetFileRoot());
 
     [Fact]
     public void A_file_root_registered_before_pagekrafter_is_kept()

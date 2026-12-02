@@ -10,6 +10,7 @@ public sealed class EditorSession
     private readonly BlockRegistry registry;
     private readonly EditHistory history;
     private readonly Func<BlockDefinition, bool>? filter;
+    private readonly IStringLocalizer? text;
 
     /// <summary>Starts a session for one document. The history is empty and nothing is selected.</summary>
     /// <param name="registry">The blocks the session can insert.</param>
@@ -17,15 +18,18 @@ public sealed class EditorSession
     /// <param name="historyLimit">How many undo snapshots to keep. The default is 100, and a value below 1 keeps one.</param>
     /// <param name="filter">An extra palette filter. <see langword="null"/> allows every block the registry offers for the document mode, except the page block.</param>
     /// <param name="timeProvider">The clock for the typing window. <see langword="null"/> uses the system clock.</param>
+    /// <param name="text">The host catalog. <see langword="null"/> uses the language packs.</param>
     public EditorSession(
         BlockRegistry registry,
         PageDocument document,
         int historyLimit = 100,
         Func<BlockDefinition, bool>? filter = null,
-        TimeProvider? timeProvider = null)
+        TimeProvider? timeProvider = null,
+        IStringLocalizer? text = null)
     {
         this.registry = registry;
         this.filter = filter;
+        this.text = text;
         history = new EditHistory(historyLimit, timeProvider);
         Document = document;
     }
@@ -66,7 +70,7 @@ public sealed class EditorSession
     /// <param name="id">The block id.</param>
     public void Select(string? id) => SelectedId = Document.Find(id) is not null ? id : null;
 
-    /// <summary>Creates a block and inserts it. An unknown or disallowed type is invalid with "That block isn't available here."</summary>
+    /// <summary>Creates a block and inserts it. An unknown or disallowed type is invalid.</summary>
     /// <param name="blockType">The block type key.</param>
     /// <param name="parentId">The block that receives it.</param>
     /// <param name="slot">The slot name.</param>
@@ -76,7 +80,7 @@ public sealed class EditorSession
     {
         var definition = registry.Find(blockType);
         return definition is null || !IsAllowed(definition)
-            ? Invalid<string>("That block isn't available here.")
+            ? Invalid<string>(T(PageKrafterStrings.Errors.NotAvailable))
             : InsertNode(definition.Create(), parentId, slot, index);
     }
 
@@ -102,7 +106,7 @@ public sealed class EditorSession
     {
         var definition = registry.Find(blockType);
         return definition is null || !IsAllowed(definition)
-            ? Invalid<string>("That block isn't available here.")
+            ? Invalid<string>(T(PageKrafterStrings.Errors.NotAvailable))
             : InsertNear(definition.Create());
     }
 
@@ -129,13 +133,13 @@ public sealed class EditorSession
         var location = Document.Locate(id);
         if (location is null)
         {
-            return Result.Invalid(new ValidationError("That block can't be moved."));
+            return Result.Invalid(new ValidationError(T(PageKrafterStrings.Errors.CantMove)));
         }
 
         var node = location.Node;
         if (node.DescendantsAndSelf().Any(candidate => candidate.Id == parentId))
         {
-            return Result.Invalid(new ValidationError("A block can't be moved inside itself."));
+            return Result.Invalid(new ValidationError(T(PageKrafterStrings.Errors.CantMoveInside)));
         }
 
         string? error = PlacementError(node, parentId, slot);
@@ -172,7 +176,7 @@ public sealed class EditorSession
         var location = Document.Locate(id);
         if (location is null)
         {
-            return Result.Invalid(new ValidationError("That block can't be moved."));
+            return Result.Invalid(new ValidationError(T(PageKrafterStrings.Errors.CantMove)));
         }
 
         var children = location.Parent.Slots[location.Slot];
@@ -203,7 +207,7 @@ public sealed class EditorSession
         var location = Document.Locate(id);
         if (location is null)
         {
-            return Result.Invalid(new ValidationError("The page itself can't be deleted."));
+            return Result.Invalid(new ValidationError(T(PageKrafterStrings.Errors.CantDeletePage)));
         }
 
         Commit(() => location.Parent.Slots[location.Slot].RemoveAt(location.Index));
@@ -223,7 +227,7 @@ public sealed class EditorSession
         var location = Document.Locate(id);
         if (location is null)
         {
-            return Invalid<string>("The page itself can't be duplicated.");
+            return Invalid<string>(T(PageKrafterStrings.Errors.CantDuplicatePage));
         }
 
         var copy = location.Node.Clone(newIds: true);
@@ -272,12 +276,12 @@ public sealed class EditorSession
     {
         if (template.Kind != TemplateKind.Page)
         {
-            return Result.Invalid(new ValidationError("That is a section template. Drag it onto the page instead."));
+            return Result.Invalid(new ValidationError(T(PageKrafterStrings.Errors.SectionTemplate)));
         }
 
         if (template.Mode != Document.Mode)
         {
-            return Result.Invalid(new ValidationError($"That template is for {Describe(template.Mode)}."));
+            return Result.Invalid(new ValidationError(T(PageKrafterStrings.Errors.TemplateFor, Describe(template.Mode))));
         }
 
         Commit(() => Document.Root = template.Instantiate());
@@ -339,26 +343,26 @@ public sealed class EditorSession
         var parent = Document.Find(parentId);
         if (parent is null)
         {
-            return "The place you dropped on no longer exists.";
+            return T(PageKrafterStrings.Errors.DropGone);
         }
 
         var parentDefinition = registry.Find(parent.Type);
         if (parentDefinition is null)
         {
-            return "Blocks can't be added to an unknown block.";
+            return T(PageKrafterStrings.Errors.UnknownParent);
         }
 
         var childDefinition = registry.Find(node.Type);
         return childDefinition is null
-            ? parentDefinition.GetSlots(parent).Any(candidate => candidate.Name == slot) ? null : "Blocks can't go there."
+            ? parentDefinition.GetSlots(parent).Any(candidate => candidate.Name == slot) ? null : T(PageKrafterStrings.Errors.CantGoThere)
             : parentDefinition.CanContain(parent, slot, childDefinition) && childDefinition.CanBePlacedIn(parent, slot)
             ? null
-            : $"{childDefinition.Label} can't go inside {parentDefinition.Label}.";
+            : T(PageKrafterStrings.Errors.CantGoInside, Show(childDefinition.Label), Show(parentDefinition.Label));
     }
 
     private string? TemplateError(PageTemplate template) => template.Kind != TemplateKind.Section
-            ? "Page templates replace the whole page. Use Apply instead."
-            : template.Mode == Document.Mode ? null : $"That template is for {Describe(template.Mode)}.";
+            ? T(PageKrafterStrings.Errors.PageTemplateApply)
+            : template.Mode == Document.Mode ? null : T(PageKrafterStrings.Errors.TemplateFor, Describe(template.Mode));
 
     private void Commit(Action change, string? coalesceKey = null)
     {
@@ -390,7 +394,14 @@ public sealed class EditorSession
         return true;
     }
 
-    private static string Describe(DocumentMode mode) => mode == DocumentMode.Email ? "emails" : "web pages";
+    private string Describe(DocumentMode mode) => mode == DocumentMode.Email
+        ? T(PageKrafterStrings.Errors.Emails)
+        : T(PageKrafterStrings.Errors.WebPages);
+
+    private string T(string key, params object[] arguments) => PageKrafterText.Format(text, key, arguments);
+
+    private string Show(string value) =>
+        value.StartsWith(PageKrafterStrings.Prefix, StringComparison.Ordinal) ? T(value) : value;
 
     private static Result<T> Invalid<T>(string message) => Result<T>.Invalid(new ValidationError(message));
 }

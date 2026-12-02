@@ -9,7 +9,7 @@ public partial class RichTextDialog
     private bool open;
     private string? nodeId;
     private string? prop;
-    private string title = "Edit text";
+    private string title = string.Empty;
     private int generation;
 
     /// <summary>The editor whose field is being changed. The HTML is written back as it changes, and rendering still sanitizes it.</summary>
@@ -34,7 +34,9 @@ public partial class RichTextDialog
     {
         this.nodeId = nodeId;
         this.prop = prop;
-        title = string.IsNullOrWhiteSpace(label) ? "Edit text" : $"Edit {label}";
+        title = string.IsNullOrWhiteSpace(label)
+            ? Editor.Text(PageKrafterStrings.Chrome.EditText)
+            : Editor.Text(PageKrafterStrings.Chrome.EditField, Editor.Text(label));
         generation++;
         open = true;
         StateHasChanged();
@@ -50,12 +52,9 @@ public partial class RichTextDialog
             }
 
             var node = Editor.Document.Find(nodeId);
-            if (node is null)
-            {
-                return string.Empty;
-            }
-
-            return node.Get(prop)
+            return node is null
+                ? string.Empty
+                : node.Get(prop)
                 ?? Editor.Blocks.Find(node.Type)?.Fields.FirstOrDefault(candidate => candidate.Name == prop)?.DefaultValue
                 ?? string.Empty;
         }

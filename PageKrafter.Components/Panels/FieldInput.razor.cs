@@ -107,7 +107,7 @@ public partial class FieldInput
         {
             Logger.LogWarning(ex, "Options for {BlockType}.{FieldName} could not be loaded.", Definition.Type, Field.Name);
             Options = [];
-            optionsError = "The options couldn't be loaded.";
+            optionsError = Editor.Text(PageKrafterStrings.Errors.OptionsFailed);
         }
     }
 
@@ -129,7 +129,7 @@ public partial class FieldInput
         string fieldName = Field.Name;
         try
         {
-            var picked = await picker.PickAsync(new FilePickRequest(kind, Field.Label, Current.Length > 0 ? Current : null));
+            var picked = await picker.PickAsync(new FilePickRequest(kind, Editor.Text(Field.Label), Current.Length > 0 ? Current : null));
             if (picked is not null)
             {
                 await Editor.SetPropAsync(nodeId, fieldName, picked.Url);
@@ -138,7 +138,7 @@ public partial class FieldInput
         catch (Exception ex) when (ex is not (OperationCanceledException or JSDisconnectedException))
         {
             Logger.LogWarning(ex, "The file picker failed for {BlockType}.{FieldName}.", Definition.Type, fieldName);
-            pickError = "The file picker couldn't be opened.";
+            pickError = Editor.Text(PageKrafterStrings.Errors.PickerFailed);
         }
     }
 

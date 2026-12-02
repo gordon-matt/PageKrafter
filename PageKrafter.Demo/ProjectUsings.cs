@@ -1,7 +1,12 @@
+global using Localize;
 global using Microsoft.AspNetCore.Components;
+global using Microsoft.Extensions.Localization;
 global using PageKrafter.Blocks;
 global using PageKrafter.Components;
 global using PageKrafter.Demo.Blocks;
+global using PageKrafter.Demo.Localization;
 global using PageKrafter.Documents;
+global using PageKrafter.Files;
+global using PageKrafter.Localization;
 global using PageKrafter.Rendering;
 global using PageKrafter.Templates;

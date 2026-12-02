@@ -7,7 +7,7 @@ public sealed class SpacerBlock : BlockDefinition
     public override string Type => BlockTypes.Spacer;
 
     /// <inheritdoc/>
-    public override string Label => "Spacer";
+    public override string Label => PageKrafterStrings.Blocks.Spacer;
 
     /// <inheritdoc/>
     public override string Icon => BlockIcons.Spacer;
@@ -21,7 +21,7 @@ public sealed class SpacerBlock : BlockDefinition
     /// <inheritdoc/>
     public override IReadOnlyList<BlockField> Fields { get; } =
     [
-        BlockField.Text("height", "Height", "32px"),
+        BlockField.Text("height", PageKrafterStrings.Fields.Height, "32px"),
     ];
 
     /// <inheritdoc/>

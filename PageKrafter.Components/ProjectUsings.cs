@@ -1,10 +1,14 @@
+global using System.Globalization;
+global using Localize.Components;
 global using Microsoft.AspNetCore.Components;
 global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.Extensions.Localization;
 global using Microsoft.JSInterop;
 global using PageKrafter.Blocks;
 global using PageKrafter.Blocks.BuiltIn;
 global using PageKrafter.Documents;
 global using PageKrafter.Editing;
 global using PageKrafter.Files;
+global using PageKrafter.Localization;
 global using PageKrafter.Rendering;
 global using PageKrafter.Templates;

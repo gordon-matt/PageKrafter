@@ -3,13 +3,13 @@ namespace PageKrafter.Blocks.BuiltIn;
 /// <summary>A full-width band with a centred content area. Most pages are a stack of these.</summary>
 public sealed class SectionBlock : BlockDefinition
 {
-    private static readonly IReadOnlyList<SlotDefinition> Slots = [new(SlotDefinition.Default, "this section")];
+    private static readonly IReadOnlyList<SlotDefinition> Slots = [new(SlotDefinition.Default, PageKrafterStrings.Slots.Section)];
 
     /// <inheritdoc/>
     public override string Type => BlockTypes.Section;
 
     /// <inheritdoc/>
-    public override string Label => "Section";
+    public override string Label => PageKrafterStrings.Blocks.Section;
 
     /// <inheritdoc/>
     public override string Category => BlockCategories.Layout;
@@ -18,7 +18,7 @@ public sealed class SectionBlock : BlockDefinition
     public override string Icon => BlockIcons.Section;
 
     /// <inheritdoc/>
-    public override string Description => "A full-width band that holds other blocks.";
+    public override string Description => PageKrafterStrings.Blocks.SectionDescription;
 
     /// <inheritdoc/>
     public override int Order => 0;
@@ -29,10 +29,10 @@ public sealed class SectionBlock : BlockDefinition
     /// <inheritdoc/>
     public override IReadOnlyList<BlockField> Fields { get; } =
     [
-        BlockField.Text("maxWidth", "Content width", "1140px") with { Modes = DocumentMode.Web, HelpText = "Width of the centred area inside the band." },
-        BlockField.Checkbox("fullWidth", "Content spans the full width") with { Modes = DocumentMode.Web },
-        BlockField.Image("backgroundImage", "Background image") with { Modes = DocumentMode.Web },
-        BlockField.Text("minHeight", "Minimum height") with { Placeholder = "e.g. 400px", Modes = DocumentMode.Web },
+        BlockField.Text("maxWidth", PageKrafterStrings.Fields.SectionWidth, "1140px") with { Modes = DocumentMode.Web, HelpText = PageKrafterStrings.Fields.SectionWidthHelp },
+        BlockField.Checkbox("fullWidth", PageKrafterStrings.Fields.SectionFullWidth) with { Modes = DocumentMode.Web },
+        BlockField.Image("backgroundImage", PageKrafterStrings.Fields.BackgroundImage) with { Modes = DocumentMode.Web },
+        BlockField.Text("minHeight", PageKrafterStrings.Fields.MinHeight) with { Placeholder = PageKrafterStrings.Fields.MinHeightHint, Modes = DocumentMode.Web },
     ];
 
     /// <inheritdoc/>

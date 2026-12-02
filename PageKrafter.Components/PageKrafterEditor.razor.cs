@@ -15,9 +15,9 @@ public partial class PageKrafterEditor
 {
     private static readonly EditorDevice[] Devices =
     [
-        new("Desktop", "100%", Icons.Desktop),
-        new("Tablet", "768px", Icons.Tablet),
-        new("Mobile", "375px", Icons.Mobile),
+        new(PageKrafterStrings.Chrome.Desktop, "100%", Icons.Desktop),
+        new(PageKrafterStrings.Chrome.Tablet, "768px", Icons.Tablet),
+        new(PageKrafterStrings.Chrome.Mobile, "375px", Icons.Mobile),
     ];
 
     private ElementReference host;
@@ -112,6 +112,39 @@ public partial class PageKrafterEditor
 
     [Inject]
     private IServiceProvider Services { get; set; } = default!;
+
+    [Inject]
+    private IStringLocalizer Localizer { get; set; } = default!;
+
+    /// <summary>The words to show. A catalog key is translated. Any other text, including a host block's own label, is returned unchanged.</summary>
+    internal string Text(string? value, params object[] arguments) => string.IsNullOrEmpty(value)
+            ? string.Empty
+            : !value.StartsWith(PageKrafterStrings.Prefix, StringComparison.Ordinal)
+            ? arguments.Length == 0 ? value : string.Format(CultureInfo.CurrentUICulture, value, arguments)
+            : (string)(arguments.Length == 0 ? Localizer[value] : Localizer[value, arguments]);
+
+    /// <summary>The inspector group name. Built-in groups are translated and a host group is shown as stored.</summary>
+    internal string GroupName(string name) => name switch
+    {
+        FieldGroups.Content => Text(PageKrafterStrings.Groups.Content),
+        FieldGroups.Style => Text(PageKrafterStrings.Groups.Style),
+        FieldGroups.Advanced => Text(PageKrafterStrings.Groups.Advanced),
+        _ => name,
+    };
+
+    /// <summary>The palette or template category. A catalog key is translated and any other host category is shown as stored.</summary>
+    internal string CategoryName(string category)
+    {
+        string? key = PageKrafterText.CategoryKey(category);
+        return Text(key ?? category);
+    }
+
+    /// <summary>The template name. A built-in template is translated and a saved template keeps the name the editor typed.</summary>
+    internal string TemplateName(PageTemplate template)
+    {
+        string? key = PageKrafterText.TemplateNameKey(template.Id);
+        return key is null ? template.Name : Text(key);
+    }
 
     /// <summary>The document currently in the editor, including changes that have not been saved by the host.</summary>
     public PageDocument Document => Session.Document;
@@ -260,7 +293,7 @@ public partial class PageKrafterEditor
 
     internal async Task ApplyPageTemplateAsync(PageTemplate template)
     {
-        if (await ConfirmAsync($"Replace the current page with \"{template.Name}\"? You can undo this."))
+        if (await ConfirmAsync(Text(PageKrafterStrings.Chrome.ReplacePage, TemplateName(template))))
         {
             await ApplyAsync(Session.ApplyPageTemplate(template));
         }
@@ -284,7 +317,7 @@ public partial class PageKrafterEditor
         if (saved.IsSuccess)
         {
             await LoadTemplatesAsync();
-            Toasts.Success($"Saved \"{saved.Value.Name}\". Find it on the Templates tab.");
+            Toasts.Success(Text(PageKrafterStrings.Chrome.SavedTemplate, saved.Value.Name));
         }
 
         return saved;
@@ -292,7 +325,7 @@ public partial class PageKrafterEditor
 
     internal async Task DeleteTemplateAsync(PageTemplate template)
     {
-        if (!await ConfirmAsync($"Delete the template \"{template.Name}\"? Pages made from it are not affected."))
+        if (!await ConfirmAsync(Text(PageKrafterStrings.Chrome.DeleteTemplateConfirm, TemplateName(template))))
         {
             return;
         }
@@ -315,7 +348,7 @@ public partial class PageKrafterEditor
         if (module is not null)
         {
             await module.InvokeVoidAsync("copyText", text);
-            Toasts.Success("Copied to the clipboard.");
+            Toasts.Success(Text(PageKrafterStrings.Chrome.Copied));
         }
     }
 
@@ -330,7 +363,7 @@ public partial class PageKrafterEditor
         {
             initialized = true;
             previousValue = Value;
-            Session = new EditorSession(Registry, Parse(Value), Options.Value.HistoryLimit, IsAllowed, TimeProvider);
+            Session = new EditorSession(Registry, Parse(Value), Options.Value.HistoryLimit, IsAllowed, TimeProvider, Localizer);
             await LoadTemplatesAsync();
             return;
         }
@@ -417,7 +450,7 @@ public partial class PageKrafterEditor
 
         if (target is null)
         {
-            Toasts.Warning("Click into the heading, text, or HTML first, then choose a token.");
+            Toasts.Warning(Text(PageKrafterStrings.Chrome.TokenFirst));
             return;
         }
 
@@ -434,7 +467,7 @@ public partial class PageKrafterEditor
             return;
         }
 
-        Toasts.Warning("Click into the heading, text, or HTML first, then choose a token.");
+        Toasts.Warning(Text(PageKrafterStrings.Chrome.TokenFirst));
     }
 
     private async Task<bool> InsertIntoFieldAsync(TokenCaret target, string token)
@@ -492,7 +525,7 @@ public partial class PageKrafterEditor
         }
 
         Logger.LogWarning("Could not read the page data, so a new document was started: {Reason}", parsed.ErrorMessage());
-        Toasts.Warning("The saved page couldn't be read, so a new one was started.");
+        Toasts.Warning(Text(PageKrafterStrings.Chrome.PageUnreadable));
         return PageDocument.Create(Mode);
     }
 
@@ -509,6 +542,24 @@ public partial class PageKrafterEditor
         }
     }
 
+    private Dictionary<string, string> CanvasText() => new()
+    {
+        ["parent"] = Text(PageKrafterStrings.Chrome.SelectParentTip),
+        ["move"] = Text(PageKrafterStrings.Chrome.DragToMove),
+        ["duplicate"] = Text(PageKrafterStrings.Chrome.DuplicateTip),
+        ["template"] = Text(PageKrafterStrings.Chrome.SaveAsTemplate),
+        ["delete"] = Text(PageKrafterStrings.Chrome.DeleteTip),
+        ["bold"] = Text(PageKrafterStrings.Chrome.Bold),
+        ["italic"] = Text(PageKrafterStrings.Chrome.Italic),
+        ["underline"] = Text(PageKrafterStrings.Chrome.Underline),
+        ["link"] = Text(PageKrafterStrings.Chrome.MakeLink),
+        ["unlink"] = Text(PageKrafterStrings.Chrome.RemoveLink),
+        ["bullets"] = Text(PageKrafterStrings.Chrome.BulletList),
+        ["numbers"] = Text(PageKrafterStrings.Chrome.NumberedList),
+        ["clear"] = Text(PageKrafterStrings.Chrome.ClearFormatting),
+        ["linkAddress"] = Text(PageKrafterStrings.Chrome.LinkAddress),
+    };
+
     private async Task LoadCanvasAsync()
     {
         if (module is null)
@@ -521,7 +572,7 @@ public partial class PageKrafterEditor
         // The site root, not the document base. A library mounted at /admin/email/ has a base href
         // there, and the canvas must still resolve images and styles from the host site.
         string siteRoot = Navigation.ToAbsoluteUri("/").AbsoluteUri;
-        string document = CanvasDocument.Build(body, Session.Document.Mode, siteRoot, styles, Options.Value.CanvasHeadHtml);
+        string document = CanvasDocument.Build(body, Session.Document.Mode, siteRoot, styles, Options.Value.CanvasHeadHtml, CanvasText());
         await module.InvokeVoidAsync("load", frame, document, Session.SelectedId, preview);
     }
 
@@ -542,7 +593,7 @@ public partial class PageKrafterEditor
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             Logger.LogError(ex, "The page could not be rendered in the editor.");
-            return $"<div class=\"pk-missing\">The page couldn't be shown: {Html.Encode(ex.Message)}</div>";
+            return $"<div class=\"pk-missing\">{Html.Encode(Text(PageKrafterStrings.Chrome.PageFailed, ex.Message))}</div>";
         }
     }
 
@@ -579,7 +630,7 @@ public partial class PageKrafterEditor
             "template" when Templates.FirstOrDefault(template => template.Id == message.TemplateId) is { } template =>
                 Session.InsertTemplate(template, message.ParentId, message.Slot, message.Index),
             "move" when message.Id is not null => Session.Move(message.Id, message.ParentId, message.Slot, message.Index),
-            _ => Result.Invalid(new ValidationError("There was nothing to drop.")),
+            _ => Result.Invalid(new ValidationError(Text(PageKrafterStrings.Chrome.NothingToDrop))),
         };
 
         await ApplyAsync(result);

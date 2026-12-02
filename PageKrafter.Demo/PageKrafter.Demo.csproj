@@ -16,6 +16,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <PackageReference Include="Localize.Core" />
 	  <PackageReference Include="Pickstack.FileManager.WebFilez" />
 	  <PackageReference Include="Pickstack.RichTextEditor.TinyMce8" />
 	</ItemGroup>

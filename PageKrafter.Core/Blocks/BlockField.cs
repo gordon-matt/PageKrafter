@@ -6,7 +6,7 @@ public sealed record BlockField
     /// <summary>The prop name stored in the JSON.</summary>
     public required string Name { get; init; }
 
-    /// <summary>The label shown beside the field.</summary>
+    /// <summary>The label shown beside the field. A built-in field returns a <c>PageKrafter/</c> catalog key, which the editor translates. A host field returns the words to show.</summary>
     public required string Label { get; init; }
 
     /// <summary>Which input draws the field. A built-in name from <see cref="FieldEditors"/>, or a name registered with a custom editor. The default is a text box.</summary>
@@ -18,10 +18,10 @@ public sealed record BlockField
     /// <summary>The inspector group. The default is <see cref="FieldGroups.Content"/>.</summary>
     public string Group { get; init; } = FieldGroups.Content;
 
-    /// <summary>Text shown under the field. <see langword="null"/> shows nothing.</summary>
+    /// <summary>Text shown under the field. A built-in field may return a catalog key. <see langword="null"/> shows nothing.</summary>
     public string? HelpText { get; init; }
 
-    /// <summary>Placeholder text for an empty box. <see langword="null"/> shows none.</summary>
+    /// <summary>Placeholder text for an empty box. A built-in field may return a catalog key. <see langword="null"/> shows none.</summary>
     public string? Placeholder { get; init; }
 
     /// <summary>The choices for a select field. Ignored when <see cref="HasDynamicOptions"/> is set.</summary>
@@ -103,14 +103,14 @@ public sealed record BlockField
     public static BlockField Url(string name, string label, string defaultValue = "", string group = FieldGroups.Content) =>
         new() { Name = name, Label = label, DefaultValue = defaultValue, Group = group, Editor = FieldEditors.Url, Placeholder = "https://" };
 
-    /// <summary>An image URL field. It browses for images when a file picker is registered. The placeholder is "Image URL".</summary>
+    /// <summary>An image URL field. It browses for images when a file picker is registered. The placeholder is the <c>PageKrafter/Fields.ImageUrl</c> catalog key.</summary>
     /// <param name="name">The prop name.</param>
     /// <param name="label">The label.</param>
     /// <param name="defaultValue">The URL stored on a new block. The default is empty.</param>
     /// <param name="group">The inspector group. The default is Content.</param>
     /// <returns>The field.</returns>
     public static BlockField Image(string name, string label, string defaultValue = "", string group = FieldGroups.Content) =>
-        new() { Name = name, Label = label, DefaultValue = defaultValue, Group = group, Editor = FieldEditors.Image, Placeholder = "Image URL" };
+        new() { Name = name, Label = label, DefaultValue = defaultValue, Group = group, Editor = FieldEditors.Image, Placeholder = PageKrafterStrings.Fields.ImageUrl };
 
     /// <summary>A color field. The default group is Style.</summary>
     /// <param name="name">The prop name.</param>

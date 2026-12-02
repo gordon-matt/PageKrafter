@@ -7,6 +7,10 @@ public partial class TemplateThumbnail
     [Parameter, EditorRequired]
     public PageTemplate Template { get; set; } = default!;
 
+    /// <summary>The editor, used to translate the blank label.</summary>
+    [Parameter, EditorRequired]
+    public PageKrafterEditor Editor { get; set; } = default!;
+
     private IReadOnlyList<BlockNode> Rows => Template.Kind == TemplateKind.Page
         ? Template.Content.ChildrenOf(SlotDefinition.Default)
         : [Template.Content];

@@ -21,7 +21,7 @@ public static class PageKrafterJson
 
     /// <summary>
     /// Reads a document. An empty or blank string gives a new document so hosts can bind a brand new field.
-    /// JSON that does not parse returns invalid, with the parser message. A document that deserializes as null says "The page data is empty."
+    /// JSON that does not parse returns invalid, with the parser message. A document that deserializes as null says the page data is empty.
     /// A successful read is passed through <see cref="Normalize"/>.
     /// </summary>
     /// <param name="json">The stored JSON, or blank for a new document.</param>
@@ -39,7 +39,7 @@ public static class PageKrafterJson
             var document = JsonSerializer.Deserialize<PageDocument>(json, Options);
             if (document is null)
             {
-                return Result<PageDocument>.Invalid(new ValidationError("The page data is empty."));
+                return Result<PageDocument>.Invalid(new ValidationError(PageKrafterText.Get(PageKrafterStrings.Errors.EmptyData)));
             }
 
             Normalize(document);
@@ -47,7 +47,7 @@ public static class PageKrafterJson
         }
         catch (JsonException ex)
         {
-            return Result<PageDocument>.Invalid(new ValidationError($"The page data isn't valid JSON: {ex.Message}"));
+            return Result<PageDocument>.Invalid(new ValidationError(PageKrafterText.Get(PageKrafterStrings.Errors.InvalidJson, ex.Message)));
         }
     }
 

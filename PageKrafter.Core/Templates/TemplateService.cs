@@ -44,7 +44,8 @@ public sealed class TemplateService(
     IEnumerable<ITemplateProvider> providers,
     ITemplateStore store,
     TimeProvider timeProvider,
-    ILogger<TemplateService> logger) : ITemplateService
+    ILogger<TemplateService> logger,
+    IStringLocalizer? text = null) : ITemplateService
 {
     /// <summary>The category used when an editor leaves the category blank. The value is "My templates".</summary>
     public const string SavedCategory = "My templates";
@@ -86,20 +87,20 @@ public sealed class TemplateService(
         string name = form.Name.Trim();
         if (name.Length == 0)
         {
-            return Result<PageTemplate>.Invalid(new ValidationError(nameof(form.Name), "Give the template a name."));
+            return Result<PageTemplate>.Invalid(new ValidationError(nameof(form.Name), PageKrafterText.Format(text, PageKrafterStrings.Errors.NeedName)));
         }
 
         if (name.Length > MaxNameLength)
         {
-            return Result<PageTemplate>.Invalid(new ValidationError(nameof(form.Name), $"Keep the name under {MaxNameLength} characters."));
+            return Result<PageTemplate>.Invalid(new ValidationError(nameof(form.Name), PageKrafterText.Format(text, PageKrafterStrings.Errors.NameTooLong, MaxNameLength)));
         }
 
         bool isPage = content.Type == BlockTypes.Page;
         if (isPage != (form.Kind == TemplateKind.Page))
         {
             return Result<PageTemplate>.Invalid(new ValidationError(nameof(form.Kind), isPage
-                ? "A whole page can only be saved as a page template."
-                : "Only a whole page can be saved as a page template."));
+                ? PageKrafterText.Format(text, PageKrafterStrings.Errors.WholePageOnly)
+                : PageKrafterText.Format(text, PageKrafterStrings.Errors.SectionOnly)));
         }
 
         string id = string.IsNullOrWhiteSpace(form.Id) ? "t" + NodeId.New()[1..] : form.Id;

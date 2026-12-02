@@ -34,6 +34,15 @@ builder.Services.AddPageKrafter(options =>
 });
 ```
 
+The editor ships the same cultures as IdentityNexus. `UsePageKrafter` reads the language cookie (then the browser's Accept-Language header), and `MapPageKrafter` maps the address the language menu posts to. A NetForge shell shows that menu in the toolbar. A host without that shell places `<LanguageMenu />` itself.
+
+```csharp
+app.UsePageKrafter();
+app.MapPageKrafter();
+```
+
+`AddLocalize()` on the host replaces the library localizer. Any `PageKrafter/` key in the host catalog wins, and a missing key still falls back to the pack.
+
 Add the editor stylesheet to `App.razor`:
 
 ```html

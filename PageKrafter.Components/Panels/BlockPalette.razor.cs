@@ -23,14 +23,18 @@ public partial class BlockPalette
     {
         string term = search.Trim();
         return term.Length == 0
-            || block.Label.Contains(term, StringComparison.OrdinalIgnoreCase)
-            || block.Category.Contains(term, StringComparison.OrdinalIgnoreCase)
-            || block.Description.Contains(term, StringComparison.OrdinalIgnoreCase);
+            || Editor.Text(block.Label).Contains(term, StringComparison.CurrentCultureIgnoreCase)
+            || Editor.CategoryName(block.Category).Contains(term, StringComparison.CurrentCultureIgnoreCase)
+            || Editor.Text(block.Description).Contains(term, StringComparison.CurrentCultureIgnoreCase);
     }
 
     private static string Payload(BlockDefinition block) => JsonSerializer.Serialize(new { kind = "block", blockType = block.Type });
 
-    private static string Tooltip(BlockDefinition block) => block.Description.Length > 0 ? block.Description : block.Label;
+    private string Tooltip(BlockDefinition block)
+    {
+        string description = Editor.Text(block.Description);
+        return description.Length > 0 ? description : Editor.Text(block.Label);
+    }
 
     private async Task OnKeyDownAsync(KeyboardEventArgs args, BlockDefinition block)
     {

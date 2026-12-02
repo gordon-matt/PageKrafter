@@ -1,7 +1,7 @@
 <div class="pk-thumb" aria-hidden="true">
     @if (Rows.Count == 0)
     {
-        <div class="pk-thumb-blank">Blank</div>
+        <div class="pk-thumb-blank">@Editor.Text(PageKrafterStrings.Chrome.Blank)</div>
     }
     @foreach (var node in Rows)
     {

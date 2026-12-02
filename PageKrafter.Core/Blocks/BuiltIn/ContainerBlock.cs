@@ -3,13 +3,13 @@ namespace PageKrafter.Blocks.BuiltIn;
 /// <summary>A plain box for grouping blocks, for example a card inside a column.</summary>
 public sealed class ContainerBlock : BlockDefinition
 {
-    private static readonly IReadOnlyList<SlotDefinition> Slots = [new(SlotDefinition.Default, "this box")];
+    private static readonly IReadOnlyList<SlotDefinition> Slots = [new(SlotDefinition.Default, PageKrafterStrings.Slots.Box)];
 
     /// <inheritdoc/>
     public override string Type => BlockTypes.Container;
 
     /// <inheritdoc/>
-    public override string Label => "Box";
+    public override string Label => PageKrafterStrings.Blocks.Box;
 
     /// <inheritdoc/>
     public override string Category => BlockCategories.Layout;
@@ -18,7 +18,7 @@ public sealed class ContainerBlock : BlockDefinition
     public override string Icon => BlockIcons.Container;
 
     /// <inheritdoc/>
-    public override string Description => "Groups blocks so they can share a background or border.";
+    public override string Description => PageKrafterStrings.Blocks.BoxDescription;
 
     /// <inheritdoc/>
     public override int Order => 2;
@@ -29,10 +29,10 @@ public sealed class ContainerBlock : BlockDefinition
     /// <inheritdoc/>
     public override IReadOnlyList<BlockField> Fields { get; } =
     [
-        BlockField.Select("tag", "Element", "div", ("div", "div"), ("article", "article"), ("aside", "aside"), ("header", "header"), ("footer", "footer"), ("nav", "nav")) with { Modes = DocumentMode.Web, Group = FieldGroups.Advanced },
-        BlockField.Text("maxWidth", "Max width") with { Placeholder = "e.g. 720px", Modes = DocumentMode.Web },
-        BlockField.Text("border", "Border", group: FieldGroups.Style) with { Placeholder = "e.g. 1px solid #e5e7eb" },
-        BlockField.Text("shadow", "Shadow", group: FieldGroups.Style) with { Placeholder = "e.g. 0 4px 16px rgba(0,0,0,.08)", Modes = DocumentMode.Web },
+        BlockField.Select("tag", PageKrafterStrings.Fields.Element, "div", ("div", "div"), ("article", "article"), ("aside", "aside"), ("header", "header"), ("footer", "footer"), ("nav", "nav")) with { Modes = DocumentMode.Web, Group = FieldGroups.Advanced },
+        BlockField.Text("maxWidth", PageKrafterStrings.Fields.BoxMaxWidth) with { Placeholder = PageKrafterStrings.Fields.BoxMaxWidthHint, Modes = DocumentMode.Web },
+        BlockField.Text("border", PageKrafterStrings.Fields.Border, group: FieldGroups.Style) with { Placeholder = PageKrafterStrings.Fields.BorderHint },
+        BlockField.Text("shadow", PageKrafterStrings.Fields.Shadow, group: FieldGroups.Style) with { Placeholder = PageKrafterStrings.Fields.ShadowHint, Modes = DocumentMode.Web },
     ];
 
     /// <inheritdoc/>

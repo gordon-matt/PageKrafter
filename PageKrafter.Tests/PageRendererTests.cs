@@ -76,7 +76,7 @@ public class PageRendererTests
         var document = TestHost.Page(Nodes.Create("acme.missing"));
 
         Assert.Equal("<div class=\"pk-page\"></div>", await RenderAsync(document, RenderOptions.Export));
-        Assert.Contains("Unknown block", await RenderAsync(document, RenderOptions.Editor));
+        Assert.Contains("Unknown block &quot;acme.missing&quot;. It is kept in the page but not shown.", await RenderAsync(document, RenderOptions.Editor));
     }
 
     [Fact]

@@ -7,7 +7,7 @@ public sealed class HeadingBlock : BlockDefinition
     public override string Type => BlockTypes.Heading;
 
     /// <inheritdoc/>
-    public override string Label => "Heading";
+    public override string Label => PageKrafterStrings.Blocks.Heading;
 
     /// <inheritdoc/>
     public override string Icon => BlockIcons.Heading;
@@ -19,10 +19,10 @@ public sealed class HeadingBlock : BlockDefinition
     public override DocumentMode Modes => DocumentMode.All;
 
     /// <inheritdoc/>
-    public override IReadOnlyList<BlockField> Fields { get; } =
+    public override IReadOnlyList<BlockField> Fields =>
     [
-        BlockField.Text("text", "Text", "Your heading here") with { HelpText = "You can also double-click the heading on the page.", AcceptsTokens = true },
-        BlockField.Select("level", "Level", "h2", ("h1", "Heading 1"), ("h2", "Heading 2"), ("h3", "Heading 3"), ("h4", "Heading 4"), ("h5", "Heading 5"), ("h6", "Heading 6")),
+        BlockField.Text("text", PageKrafterStrings.Fields.Text, PageKrafterText.Get(PageKrafterStrings.Samples.YourHeading)) with { HelpText = PageKrafterStrings.Fields.HeadingHelp, AcceptsTokens = true },
+        BlockField.Select("level", PageKrafterStrings.Fields.Level, "h2", ("h1", PageKrafterStrings.Fields.H1), ("h2", PageKrafterStrings.Fields.H2), ("h3", PageKrafterStrings.Fields.H3), ("h4", PageKrafterStrings.Fields.H4), ("h5", PageKrafterStrings.Fields.H5), ("h6", PageKrafterStrings.Fields.H6)),
     ];
 
     /// <inheritdoc/>

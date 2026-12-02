@@ -7,7 +7,7 @@ public sealed class ButtonBlock : BlockDefinition
     public override string Type => BlockTypes.Button;
 
     /// <inheritdoc/>
-    public override string Label => "Button";
+    public override string Label => PageKrafterStrings.Blocks.Button;
 
     /// <inheritdoc/>
     public override string Icon => BlockIcons.Button;
@@ -19,16 +19,16 @@ public sealed class ButtonBlock : BlockDefinition
     public override DocumentMode Modes => DocumentMode.All;
 
     /// <inheritdoc/>
-    public override IReadOnlyList<BlockField> Fields { get; } =
+    public override IReadOnlyList<BlockField> Fields =>
     [
-        BlockField.Text("text", "Text", "Learn more"),
-        BlockField.Url("url", "Link", "#"),
-        BlockField.Checkbox("newTab", "Open in a new tab"),
-        BlockField.Select("size", "Size", "md", ("sm", "Small"), ("md", "Medium"), ("lg", "Large")),
-        BlockField.Checkbox("fullWidth", "Full width"),
-        BlockField.Color("buttonColor", "Button color", "#2563eb"),
-        BlockField.Color("buttonTextColor", "Button text color", "#ffffff"),
-        BlockField.Text("buttonRadius", "Button corner radius", "6px", FieldGroups.Style),
+        BlockField.Text("text", PageKrafterStrings.Fields.Text, PageKrafterText.Get(PageKrafterStrings.Samples.LearnMore)),
+        BlockField.Url("url", PageKrafterStrings.Fields.Link, "#"),
+        BlockField.Checkbox("newTab", PageKrafterStrings.Fields.NewTab),
+        BlockField.Select("size", PageKrafterStrings.Fields.Size, "md", ("sm", PageKrafterStrings.Fields.Small), ("md", PageKrafterStrings.Fields.Medium), ("lg", PageKrafterStrings.Fields.Large)),
+        BlockField.Checkbox("fullWidth", PageKrafterStrings.Fields.FullWidth),
+        BlockField.Color("buttonColor", PageKrafterStrings.Fields.ButtonColor, "#2563eb"),
+        BlockField.Color("buttonTextColor", PageKrafterStrings.Fields.ButtonTextColor, "#ffffff"),
+        BlockField.Text("buttonRadius", PageKrafterStrings.Fields.ButtonRadius, "6px", FieldGroups.Style),
     ];
 
     /// <inheritdoc/>

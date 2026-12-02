@@ -12,6 +12,8 @@ public static class ServiceCollectionExtensions
         /// Registers the editor and everything from <c>AddPageKrafterCore</c>. Add host blocks with
         /// <c>AddPageKrafterBlock&lt;T&gt;()</c> and a template store with <c>AddPageKrafterJsonFileTemplates</c>
         /// or <c>AddPageKrafterTemplateStore&lt;T&gt;()</c>. The editor reports through the NetForge toast service, so the host layout needs a <c>Toaster</c>.
+        /// Call <c>UsePageKrafter</c> and <c>MapPageKrafter</c> so the language menu can change the culture.
+        /// A NetForge shell shows that menu in the toolbar. A host without that shell places <c>LanguageMenu</c> itself.
         /// </summary>
         /// <param name="configure">Adjusts the options. <see langword="null"/> keeps the defaults.</param>
         /// <returns>The same service collection.</returns>
@@ -20,6 +22,7 @@ public static class ServiceCollectionExtensions
             services.AddPageKrafterCore(configure);
             services.TryAddScoped<BlockComponentRenderer>();
             services.TryAddScoped<ToastService>();
+            services.AddLocalizeLanguageSwitch();
             return services;
         }
 

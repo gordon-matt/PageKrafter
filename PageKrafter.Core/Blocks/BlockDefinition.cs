@@ -11,7 +11,10 @@ public abstract class BlockDefinition
     /// <summary>Unique key stored in the JSON. Prefix host blocks (for example <c>cms.content-zone</c>) so they never clash with built-ins.</summary>
     public abstract string Type { get; }
 
-    /// <summary>The name shown in the palette, the inspector, and the layers panel.</summary>
+    /// <summary>
+    /// The name shown in the palette, the inspector, and the layers panel.
+    /// A built-in block returns a <c>PageKrafter/</c> catalog key, which the editor translates. A host block returns the words to show.
+    /// </summary>
     public abstract string Label { get; }
 
     /// <summary>The palette group. The default is <see cref="BlockCategories.Basic"/>.</summary>
@@ -20,7 +23,7 @@ public abstract class BlockDefinition
     /// <summary>Inline SVG markup or a short text glyph shown in the palette and the layers panel.</summary>
     public virtual string Icon => BlockIcons.Square;
 
-    /// <summary>A short description under the palette item. Empty shows nothing.</summary>
+    /// <summary>A short description under the palette item. A built-in block may return a catalog key. Empty shows nothing.</summary>
     public virtual string Description => string.Empty;
 
     /// <summary>Sort order inside the category. Lower comes first. The default is 100.</summary>

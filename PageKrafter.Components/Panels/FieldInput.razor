@@ -1,7 +1,7 @@
 <div class="pk-field">
     @if (CustomEditor is not null)
     {
-        <label class="pk-label" for="@InputId">@Field.Label</label>
+        <label class="pk-label" for="@InputId">@Editor.Text(Field.Label)</label>
         <DynamicComponent Type="CustomEditor" Parameters="CustomParameters" />
     }
     else
@@ -11,64 +11,64 @@
             case FieldEditors.Checkbox:
                 <label class="pk-check">
                     <input id="@InputId" type="checkbox" checked="@(Current == "true")" @onchange="OnCheckedAsync" />
-                    <span>@Field.Label</span>
+                    <span>@Editor.Text(Field.Label)</span>
                 </label>
                 break;
 
             case FieldEditors.Select:
-                <label class="pk-label" for="@InputId">@Field.Label</label>
+                <label class="pk-label" for="@InputId">@Editor.Text(Field.Label)</label>
                 <select id="@InputId" class="pk-input" @onchange="OnChangeAsync">
                     @foreach (var option in Options)
                     {
-                        <option value="@option.Value" selected="@(option.Value == Current)">@option.Label</option>
+                        <option value="@option.Value" selected="@(option.Value == Current)">@Editor.Text(option.Label)</option>
                     }
                 </select>
                 break;
 
             case FieldEditors.Color:
-                <label class="pk-label" for="@InputId">@Field.Label</label>
+                <label class="pk-label" for="@InputId">@Editor.Text(Field.Label)</label>
                 <div class="pk-color">
                     <span class="pk-swatch@(Current.Length == 0 ? " is-empty" : null)">
-                        <input type="color" aria-label="Pick @Field.Label" value="@ColorSwatch" @oninput="OnInputAsync" />
+                        <input type="color" aria-label="@Editor.Text(PageKrafterStrings.Chrome.PickColor, Editor.Text(Field.Label))" value="@ColorSwatch" @oninput="OnInputAsync" />
                     </span>
-                    <input id="@InputId" class="pk-input" type="text" value="@Current" placeholder="@(Field.Placeholder ?? "None")" @oninput="OnInputAsync" />
+                    <input id="@InputId" class="pk-input" type="text" value="@Current" placeholder="@Editor.Text(Field.Placeholder ?? PageKrafterStrings.Chrome.None)" @oninput="OnInputAsync" />
                     @if (Current.Length > 0)
                     {
-                        <button type="button" class="pk-mini-btn" title="Clear" aria-label="Clear @Field.Label" @onclick='() => SetAsync(string.Empty)'>@Icons.X</button>
+                        <button type="button" class="pk-mini-btn" title="@Editor.Text(PageKrafterStrings.Chrome.Clear)" aria-label="@Editor.Text(PageKrafterStrings.Chrome.ClearField, Editor.Text(Field.Label))" @onclick='() => SetAsync(string.Empty)'>@Icons.X</button>
                     }
                 </div>
                 break;
 
             case FieldEditors.Number:
-                <label class="pk-label" for="@InputId">@Field.Label</label>
+                <label class="pk-label" for="@InputId">@Editor.Text(Field.Label)</label>
                 <input id="@InputId" class="pk-input" type="number" value="@Current" min="@Field.Min" max="@Field.Max" step="@Field.Step" @oninput="OnInputAsync" />
                 break;
 
             case FieldEditors.TextArea:
-                <label class="pk-label" for="@InputId">@Field.Label</label>
-                <textarea id="@InputId" class="pk-input" rows="4" placeholder="@Field.Placeholder" @attributes="TokenAttributes" @oninput="OnInputAsync">@Current</textarea>
+                <label class="pk-label" for="@InputId">@Editor.Text(Field.Label)</label>
+                <textarea id="@InputId" class="pk-input" rows="4" placeholder="@Editor.Text(Field.Placeholder)" @attributes="TokenAttributes" @oninput="OnInputAsync">@Current</textarea>
                 break;
 
             case FieldEditors.RichText:
             case FieldEditors.Html:
                 <div class="pk-field-label">
-                    <label class="pk-label" for="@InputId">@Field.Label</label>
+                    <label class="pk-label" for="@InputId">@Editor.Text(Field.Label)</label>
                     @if (CanOpenRichText)
                     {
-                        <button type="button" class="pk-icon-btn" title="Edit with the rich text editor" aria-label="Edit @Field.Label with the rich text editor" aria-haspopup="dialog" @onclick="OpenRichText">@Icons.RichText</button>
+                        <button type="button" class="pk-icon-btn" title="@Editor.Text(PageKrafterStrings.Chrome.EditRichText)" aria-label="@Editor.Text(PageKrafterStrings.Chrome.EditRichTextField, Editor.Text(Field.Label))" aria-haspopup="dialog" @onclick="OpenRichText">@Icons.RichText</button>
                     }
                 </div>
-                <textarea id="@InputId" class="pk-input pk-code" rows="@(Field.Editor == FieldEditors.Html ? 10 : 6)" spellcheck="false" placeholder="@Field.Placeholder" @attributes="TokenAttributes" @oninput="OnInputAsync">@Current</textarea>
+                <textarea id="@InputId" class="pk-input pk-code" rows="@(Field.Editor == FieldEditors.Html ? 10 : 6)" spellcheck="false" placeholder="@Editor.Text(Field.Placeholder)" @attributes="TokenAttributes" @oninput="OnInputAsync">@Current</textarea>
                 break;
 
             case FieldEditors.Image:
             default:
-                <label class="pk-label" for="@InputId">@Field.Label</label>
+                <label class="pk-label" for="@InputId">@Editor.Text(Field.Label)</label>
                 <div class="pk-file">
-                    <input id="@InputId" class="pk-input" type="@(Field.Editor == FieldEditors.Url ? "url" : "text")" value="@Current" placeholder="@Field.Placeholder" @attributes="TokenAttributes" @oninput="OnInputAsync" />
+                    <input id="@InputId" class="pk-input" type="@(Field.Editor == FieldEditors.Url ? "url" : "text")" value="@Current" placeholder="@Editor.Text(Field.Placeholder)" @attributes="TokenAttributes" @oninput="OnInputAsync" />
                     @if (CanBrowse)
                     {
-                        <button type="button" class="pk-mini-btn" title="Browse files" aria-label="Browse files for @Field.Label" @onclick="BrowseAsync">@Icons.Folder</button>
+                        <button type="button" class="pk-mini-btn" title="@Editor.Text(PageKrafterStrings.Chrome.BrowseFiles)" aria-label="@Editor.Text(PageKrafterStrings.Chrome.BrowseFilesFor, Editor.Text(Field.Label))" @onclick="BrowseAsync">@Icons.Folder</button>
                     }
                 </div>
                 @if (Field.Editor == FieldEditors.Image && PreviewUrl.Length > 0)
@@ -85,6 +85,6 @@
     }
     else if (Field.HelpText is { Length: > 0 } help)
     {
-        <small class="pk-help">@help</small>
+        <small class="pk-help">@Editor.Text(help)</small>
     }
 </div>

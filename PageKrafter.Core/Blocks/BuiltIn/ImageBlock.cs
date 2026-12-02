@@ -10,7 +10,7 @@ public sealed class ImageBlock : BlockDefinition
     public override string Type => BlockTypes.Image;
 
     /// <inheritdoc/>
-    public override string Label => "Image";
+    public override string Label => PageKrafterStrings.Blocks.Image;
 
     /// <inheritdoc/>
     public override string Category => BlockCategories.Media;
@@ -27,12 +27,12 @@ public sealed class ImageBlock : BlockDefinition
     /// <inheritdoc/>
     public override IReadOnlyList<BlockField> Fields { get; } =
     [
-        BlockField.Image("src", "Image"),
-        BlockField.Text("alt", "Alternative text") with { HelpText = "Describes the image for screen readers and when images are blocked." },
-        BlockField.Text("width", "Width") with { Placeholder = "e.g. 100% or 320px" },
-        BlockField.Url("link", "Link"),
-        BlockField.Checkbox("newTab", "Open link in a new tab"),
-        BlockField.Text("caption", "Caption") with { Modes = DocumentMode.Web },
+        BlockField.Image("src", PageKrafterStrings.Blocks.Image),
+        BlockField.Text("alt", PageKrafterStrings.Fields.AltText) with { HelpText = PageKrafterStrings.Fields.AltHelp },
+        BlockField.Text("width", PageKrafterStrings.Fields.Width) with { Placeholder = PageKrafterStrings.Fields.WidthHint },
+        BlockField.Url("link", PageKrafterStrings.Fields.Link),
+        BlockField.Checkbox("newTab", PageKrafterStrings.Fields.OpenLinkNewTab),
+        BlockField.Text("caption", PageKrafterStrings.Fields.Caption) with { Modes = DocumentMode.Web },
     ];
 
     /// <inheritdoc/>

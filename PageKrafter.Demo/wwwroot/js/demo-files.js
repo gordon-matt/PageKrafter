@@ -21,12 +21,13 @@ window.DemoFiles = (() => {
             const backdrop = element("div", "demo-files-backdrop");
             const dialog = element("div", "demo-files");
             dialog.setAttribute("role", "dialog");
-            dialog.setAttribute("aria-label", request.title || "Choose a file");
-            dialog.append(element("h2", null, request.title || "Choose a file"));
+            const title = request.title || request.choose || "Choose a file";
+            dialog.setAttribute("aria-label", title);
+            dialog.append(element("h2", null, title));
 
             const list = element("div", "demo-files-list");
             if (files.length === 0) {
-                list.append(element("p", null, "The demo library has no " + request.kind + " files."));
+                list.append(element("p", null, request.empty || ("The demo library has no " + request.kind + " files.")));
             }
             for (const file of files) {
                 const button = element("button", "demo-files-item");
@@ -40,7 +41,7 @@ window.DemoFiles = (() => {
             }
             dialog.append(list);
 
-            const cancel = element("button", "demo-files-cancel", "Cancel");
+            const cancel = element("button", "demo-files-cancel", request.cancel || "Cancel");
             cancel.type = "button";
             cancel.addEventListener("click", () => close(null));
             dialog.append(cancel);

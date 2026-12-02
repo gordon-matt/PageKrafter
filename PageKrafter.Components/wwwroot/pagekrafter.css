@@ -150,7 +150,11 @@
     display: flex;
     flex-direction: column;
     flex: 0 0 264px;
+    width: 264px;
+    min-width: 0;
+    max-width: 264px;
     min-height: 0;
+    overflow: hidden;
     background: var(--pk-panel);
 }
 
@@ -160,6 +164,8 @@
 
 .pk-sidebar-right {
     flex-basis: 300px;
+    width: 300px;
+    max-width: 300px;
     overflow-y: auto;
     border-left: 1px solid var(--pk-border);
 }
@@ -192,6 +198,8 @@
 
 .pk-sidebar-content {
     flex: 1;
+    min-width: 0;
+    overflow-x: hidden;
     overflow-y: auto;
 }
 
@@ -535,11 +543,16 @@ textarea.pk-input {
 }
 
 .pk-layer-label {
+    min-width: 0;
+    overflow: hidden;
     font-weight: 500;
+    text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .pk-layer-summary {
+    flex: 1;
+    min-width: 0;
     overflow: hidden;
     color: var(--pk-muted);
     font-size: 12px;
@@ -548,13 +561,15 @@ textarea.pk-input {
 }
 
 .pk-layer-actions {
-    display: none;
+    display: inline-flex;
+    flex: 0 0 auto;
     margin-left: auto;
+    visibility: hidden;
 }
 
 .pk-layer:hover .pk-layer-actions,
 .pk-layer.is-selected .pk-layer-actions {
-    display: inline-flex;
+    visibility: visible;
 }
 
 .pk-layer-slot {
@@ -860,9 +875,13 @@ textarea.pk-input {
 @media (max-width: 900px) {
     .pk-sidebar {
         flex-basis: 220px;
+        width: 220px;
+        max-width: 220px;
     }
 
     .pk-sidebar-right {
         flex-basis: 240px;
+        width: 240px;
+        max-width: 240px;
     }
 }

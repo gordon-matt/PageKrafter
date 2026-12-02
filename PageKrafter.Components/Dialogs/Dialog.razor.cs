@@ -29,6 +29,11 @@ public partial class Dialog
     [Parameter]
     public EventCallback OnClose { get; set; }
 
+    [Inject]
+    private IStringLocalizer Text { get; set; } = default!;
+
+    private string CloseLabel => Text[PageKrafterStrings.Chrome.Close];
+
     private Task CloseAsync() => OnClose.InvokeAsync();
 
     private Task OnKeyDownAsync(KeyboardEventArgs args) => args.Key == "Escape" ? CloseAsync() : Task.CompletedTask;

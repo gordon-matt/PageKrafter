@@ -31,10 +31,7 @@ public partial class Inspector
 
     private void ToggleTokens() => tokensOpen = !tokensOpen;
 
-    private async Task InsertTokenAsync(EditorToken token)
-    {
-        await Editor.InsertTokenAsync(token);
-    }
+    private async Task InsertTokenAsync(EditorToken token) => await Editor.InsertTokenAsync(token);
 
     private BlockDefinition? Definition => Editor.Blocks.Find(Node?.Type);
 

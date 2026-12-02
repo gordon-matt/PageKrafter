@@ -7,7 +7,7 @@ public sealed class TextBlock : BlockDefinition
     public override string Type => BlockTypes.Text;
 
     /// <inheritdoc/>
-    public override string Label => "Text";
+    public override string Label => PageKrafterStrings.Blocks.Text;
 
     /// <inheritdoc/>
     public override string Icon => BlockIcons.Text;
@@ -19,11 +19,11 @@ public sealed class TextBlock : BlockDefinition
     public override DocumentMode Modes => DocumentMode.All;
 
     /// <inheritdoc/>
-    public override IReadOnlyList<BlockField> Fields { get; } =
+    public override IReadOnlyList<BlockField> Fields =>
     [
-        BlockField.RichText("content", "Text", "<p>Start writing here. Double-click this text on the page to edit it in place.</p>") with
+        BlockField.RichText("content", PageKrafterStrings.Fields.Text, PageKrafterText.Get(PageKrafterStrings.Samples.StartWriting)) with
         {
-            HelpText = "Double-click the text on the page to edit it with formatting.",
+            HelpText = PageKrafterStrings.Fields.TextHelp,
             AcceptsTokens = true,
         },
     ];

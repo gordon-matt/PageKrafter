@@ -3,13 +3,13 @@ namespace PageKrafter.Blocks.BuiltIn;
 /// <summary>The root of every document. Selecting it in the editor shows the page settings.</summary>
 public sealed class PageBlock : BlockDefinition
 {
-    private static readonly IReadOnlyList<SlotDefinition> Slots = [new(SlotDefinition.Default, "the page")];
+    private static readonly IReadOnlyList<SlotDefinition> Slots = [new(SlotDefinition.Default, PageKrafterStrings.Slots.Page)];
 
     /// <inheritdoc/>
     public override string Type => BlockTypes.Page;
 
     /// <inheritdoc/>
-    public override string Label => "Page";
+    public override string Label => PageKrafterStrings.Blocks.Page;
 
     /// <inheritdoc/>
     public override string Category => BlockCategories.Layout;
@@ -29,13 +29,13 @@ public sealed class PageBlock : BlockDefinition
     /// <inheritdoc/>
     public override IReadOnlyList<BlockField> Fields { get; } =
     [
-        BlockField.Color("background", "Page background", group: FieldGroups.Content),
-        BlockField.Color("textColor", "Text color", group: FieldGroups.Content),
-        BlockField.Text("fontFamily", "Font family") with { Placeholder = "Inherit from the site" },
-        BlockField.Text("maxWidth", "Max width") with { Placeholder = "e.g. 1200px", Modes = DocumentMode.Web },
-        BlockField.Text("padding", "Padding") with { Placeholder = "e.g. 0 16px" },
-        BlockField.Color("bodyBackground", "Content background", "#ffffff", FieldGroups.Content) with { Modes = DocumentMode.Email },
-        BlockField.Number("contentWidth", "Content width (px)", 600, 320, 800, 10) with { Modes = DocumentMode.Email, HelpText = "600px suits most email clients." },
+        BlockField.Color("background", PageKrafterStrings.Fields.PageBackground, group: FieldGroups.Content),
+        BlockField.Color("textColor", PageKrafterStrings.Fields.PageTextColor, group: FieldGroups.Content),
+        BlockField.Text("fontFamily", PageKrafterStrings.Fields.FontFamily) with { Placeholder = PageKrafterStrings.Fields.FontHint },
+        BlockField.Text("maxWidth", PageKrafterStrings.Fields.PageMaxWidth) with { Placeholder = PageKrafterStrings.Fields.PageMaxWidthHint, Modes = DocumentMode.Web },
+        BlockField.Text("padding", PageKrafterStrings.Fields.PagePadding) with { Placeholder = PageKrafterStrings.Fields.PagePaddingHint },
+        BlockField.Color("bodyBackground", PageKrafterStrings.Fields.ContentBackground, "#ffffff", FieldGroups.Content) with { Modes = DocumentMode.Email },
+        BlockField.Number("contentWidth", PageKrafterStrings.Fields.ContentWidthPx, 600, 320, 800, 10) with { Modes = DocumentMode.Email, HelpText = PageKrafterStrings.Fields.ContentWidthHelp },
     ];
 
     /// <inheritdoc/>

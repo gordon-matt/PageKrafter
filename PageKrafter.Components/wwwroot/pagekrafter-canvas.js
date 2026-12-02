@@ -5,6 +5,9 @@
     'use strict';
 
     const root = document.getElementById('pk-canvas-root');
+    const textNode = document.getElementById('pk-text');
+    const text = textNode ? JSON.parse(textNode.textContent || '{}') : {};
+    const phrase = (key, fallback) => text[key] || fallback;
     const supportsPlainText = (() => {
         const probe = document.createElement('div');
         probe.setAttribute('contenteditable', 'plaintext-only');
@@ -56,11 +59,11 @@
     const rte = element('pk-rte', chrome);
 
     [
-        ['parent', 'Select parent (Esc)'],
-        ['move', 'Drag to move'],
-        ['duplicate', 'Duplicate (Ctrl+D)'],
-        ['template', 'Save as template'],
-        ['delete', 'Delete (Del)'],
+        ['parent', phrase('parent', 'Select parent (Esc)')],
+        ['move', phrase('move', 'Drag to move')],
+        ['duplicate', phrase('duplicate', 'Duplicate (Ctrl+D)')],
+        ['template', phrase('template', 'Save as template')],
+        ['delete', phrase('delete', 'Delete (Del)')],
     ].forEach(([command, title]) => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -76,14 +79,14 @@
     });
 
     [
-        ['bold', '<b>B</b>', 'Bold'],
-        ['italic', '<i>I</i>', 'Italic'],
-        ['underline', '<u>U</u>', 'Underline'],
-        ['createLink', '🔗', 'Link'],
-        ['unlink', '⛓', 'Remove link'],
-        ['insertUnorderedList', '•', 'Bulleted list'],
-        ['insertOrderedList', '1.', 'Numbered list'],
-        ['removeFormat', '⌫', 'Clear formatting'],
+        ['bold', '<b>B</b>', phrase('bold', 'Bold')],
+        ['italic', '<i>I</i>', phrase('italic', 'Italic')],
+        ['underline', '<u>U</u>', phrase('underline', 'Underline')],
+        ['createLink', '🔗', phrase('link', 'Link')],
+        ['unlink', '⛓', phrase('unlink', 'Remove link')],
+        ['insertUnorderedList', '•', phrase('bullets', 'Bulleted list')],
+        ['insertOrderedList', '1.', phrase('numbers', 'Numbered list')],
+        ['removeFormat', '⌫', phrase('clear', 'Clear formatting')],
     ].forEach(([command, label, title]) => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -484,7 +487,7 @@
 
         const command = button.dataset.rte;
         if (command === 'createLink') {
-            const url = window.prompt('Link address', 'https://');
+            const url = window.prompt(phrase('linkAddress', 'Link address'), 'https://');
             if (url) {
                 document.execCommand('createLink', false, url);
             }

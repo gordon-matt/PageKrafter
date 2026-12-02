@@ -31,11 +31,13 @@ builder.Services.ConfigureNetForgeToastSounds(sounds => sounds.EnableSounds = tr
 var app = builder.Build();
 
 app.UseStaticFiles();
+app.UsePageKrafter();
 app.UseAntiforgery();
 app.MapStaticAssets();
 app.MapNetForgeAssets();
 app.UsePickstack();
 app.MapControllers();
+app.MapPageKrafter();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 
 app.Run();

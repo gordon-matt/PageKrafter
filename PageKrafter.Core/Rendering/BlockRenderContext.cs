@@ -124,7 +124,9 @@ public sealed class BlockRenderContext
 
     /// <summary>
     /// Editor attributes for the element that holds a slot. Empty when this is not an editor render.
-    /// The map has <c>data-pk-slot</c>, <c>data-pk-owner</c>, and <c>data-pk-slot-label</c>. An empty slot also has <c>data-pk-empty</c>.
+    /// The map has <c>data-pk-slot</c>, <c>data-pk-owner</c>, and <c>data-pk-slot-label</c>.
+    /// The slot label is the translated drop hint. A catalog key is translated, and any other label is kept as written.
+    /// An empty slot also has <c>data-pk-empty</c>.
     /// </summary>
     /// <param name="slot">The slot name. The default is <see cref="SlotDefinition.Default"/>.</param>
     /// <returns>The attributes, or an empty map.</returns>
@@ -140,7 +142,7 @@ public sealed class BlockRenderContext
         {
             ["data-pk-slot"] = slot,
             ["data-pk-owner"] = Node.Id,
-            ["data-pk-slot-label"] = $"Drop blocks into {label}",
+            ["data-pk-slot-label"] = PageKrafterText.Get(PageKrafterStrings.Chrome.DropInto, SlotName(label)),
         };
 
         if (Node.ChildrenOf(slot).Count == 0)
@@ -184,6 +186,9 @@ public sealed class BlockRenderContext
     }
 
     private static readonly IReadOnlyDictionary<string, object> EmptyMap = new Dictionary<string, object>();
+
+    private static string SlotName(string label) =>
+        label.StartsWith(PageKrafterStrings.Prefix, StringComparison.Ordinal) ? PageKrafterText.Get(label) : label;
 
     private static string ToAttributeString(IReadOnlyDictionary<string, object> attributes)
     {

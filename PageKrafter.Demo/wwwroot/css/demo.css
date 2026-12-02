@@ -52,6 +52,15 @@ body {
     color: #fff;
 }
 
+.demo-nav .nf-icon-button {
+    color: #d1d5db;
+}
+
+.demo-nav .nf-icon-button:hover {
+    background: #374151;
+    color: #fff;
+}
+
 .demo-main {
     padding: 12px 20px 20px;
 }

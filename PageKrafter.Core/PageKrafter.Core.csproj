@@ -4,11 +4,12 @@
 		<TargetFramework>net10.0</TargetFramework>
 		<RootNamespace>PageKrafter</RootNamespace>
 		<Description>Document model, block registry, templates and HTML rendering for the PageKrafter page and email builder.</Description>
-		<PackageTags>page-builder;email-builder;drag-and-drop;html-rendering;document-model;templates;cms</PackageTags>
+		<PackageTags>page-builder;email-builder;drag-and-drop;html-rendering;document-model;templates;cms;localization</PackageTags>
 	</PropertyGroup>
 
 	<ItemGroup>
 		<PackageReference Include="Ardalis.Result" />
+		<PackageReference Include="Localize.Core" />
 		<PackageReference Include="HtmlSanitizer" />
 		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />

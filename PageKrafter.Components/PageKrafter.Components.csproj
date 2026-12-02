@@ -4,7 +4,7 @@
 		<TargetFramework>net10.0</TargetFramework>
 		<RootNamespace>PageKrafter.Components</RootNamespace>
 		<Description>Drag-and-drop page and email builder for Blazor Server, built on PageKrafter.Core.</Description>
-		<PackageTags>blazor;blazor-server;razor-class-library;page-builder;email-builder;drag-and-drop;wysiwyg;cms;aspnetcore;netforge</PackageTags>
+		<PackageTags>blazor;blazor-server;razor-class-library;page-builder;email-builder;drag-and-drop;wysiwyg;cms;aspnetcore;netforge;localization</PackageTags>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -13,6 +13,7 @@
 
 	<ItemGroup>
 		<PackageReference Include="Heroicsoft.NetForge.Components" />
+		<PackageReference Include="Localize.Components" />
 		<PackageReference Include="Pickstack" />
 		<ProjectReference Include="..\PageKrafter.Core\PageKrafter.Core.csproj" />
 	</ItemGroup>

@@ -11,16 +11,16 @@ public sealed class ColumnsBlock : BlockDefinition
 
     private static readonly Dictionary<int, (string Value, string Label)[]> Presets = new()
     {
-        [2] = [("1:1", "Equal"), ("1:2", "Narrow, wide"), ("2:1", "Wide, narrow"), ("1:3", "Sidebar left"), ("3:1", "Sidebar right")],
-        [3] = [("1:1:1", "Equal"), ("1:2:1", "Wide centre"), ("2:1:1", "Wide left"), ("1:1:2", "Wide right")],
-        [4] = [("1:1:1:1", "Equal"), ("2:1:1:2", "Wide outsides"), ("1:2:2:1", "Wide insides")],
+        [2] = [("1:1", PageKrafterStrings.Fields.Equal), ("1:2", PageKrafterStrings.Fields.NarrowWide), ("2:1", PageKrafterStrings.Fields.WideNarrow), ("1:3", PageKrafterStrings.Fields.SidebarLeft), ("3:1", PageKrafterStrings.Fields.SidebarRight)],
+        [3] = [("1:1:1", PageKrafterStrings.Fields.Equal), ("1:2:1", PageKrafterStrings.Fields.WideCentre), ("2:1:1", PageKrafterStrings.Fields.WideLeft), ("1:1:2", PageKrafterStrings.Fields.WideRight)],
+        [4] = [("1:1:1:1", PageKrafterStrings.Fields.Equal), ("2:1:1:2", PageKrafterStrings.Fields.WideOutsides), ("1:2:2:1", PageKrafterStrings.Fields.WideInsides)],
     };
 
     /// <inheritdoc/>
     public override string Type => BlockTypes.Columns;
 
     /// <inheritdoc/>
-    public override string Label => "Columns";
+    public override string Label => PageKrafterStrings.Blocks.Columns;
 
     /// <inheritdoc/>
     public override string Category => BlockCategories.Layout;
@@ -29,7 +29,7 @@ public sealed class ColumnsBlock : BlockDefinition
     public override string Icon => BlockIcons.Columns;
 
     /// <inheritdoc/>
-    public override string Description => "Side-by-side columns that stack on phones.";
+    public override string Description => PageKrafterStrings.Blocks.ColumnsDescription;
 
     /// <inheritdoc/>
     public override int Order => 1;
@@ -40,18 +40,18 @@ public sealed class ColumnsBlock : BlockDefinition
     /// <inheritdoc/>
     public override IReadOnlyList<BlockField> Fields { get; } =
     [
-        BlockField.Select("count", "Columns", "2", ("1", "1"), ("2", "2"), ("3", "3"), ("4", "4"), ("5", "5"), ("6", "6")),
+        BlockField.Select("count", PageKrafterStrings.Fields.ColumnCount, "2", ("1", "1"), ("2", "2"), ("3", "3"), ("4", "4"), ("5", "5"), ("6", "6")),
         new BlockField
         {
             Name = "widths",
-            Label = "Widths",
+            Label = PageKrafterStrings.Fields.Widths,
             Editor = FieldEditors.Select,
             HasDynamicOptions = true,
             OptionsDependOn = ["count"],
         },
-        BlockField.Text("gap", "Gap", "24px"),
-        BlockField.Select("verticalAlign", "Vertical alignment", "stretch", ("stretch", "Stretch"), ("top", "Top"), ("center", "Middle"), ("bottom", "Bottom")),
-        BlockField.Checkbox("stackOnMobile", "Stack on mobile", defaultValue: true) with { Modes = DocumentMode.Web },
+        BlockField.Text("gap", PageKrafterStrings.Fields.Gap, "24px"),
+        BlockField.Select("verticalAlign", PageKrafterStrings.Fields.VerticalAlign, "stretch", ("stretch", PageKrafterStrings.Fields.Stretch), ("top", PageKrafterStrings.Fields.Top), ("center", PageKrafterStrings.Fields.Middle), ("bottom", PageKrafterStrings.Fields.Bottom)),
+        BlockField.Checkbox("stackOnMobile", PageKrafterStrings.Fields.StackOnMobile, defaultValue: true) with { Modes = DocumentMode.Web },
     ];
 
     /// <summary>The column count, clamped from 1 to <see cref="MaxColumns"/>. A missing or unreadable count is 2.</summary>
@@ -81,7 +81,7 @@ public sealed class ColumnsBlock : BlockDefinition
 
     /// <inheritdoc/>
     public override IReadOnlyList<SlotDefinition> GetSlots(BlockNode node) =>
-        Enumerable.Range(0, CountOf(node)).Select(index => new SlotDefinition(SlotName(index), $"Column {index + 1}")).ToArray();
+        Enumerable.Range(0, CountOf(node)).Select(index => new SlotDefinition(SlotName(index), PageKrafterText.Get(PageKrafterStrings.Slots.Column, index + 1))).ToArray();
 
     /// <inheritdoc/>
     public override Task<IReadOnlyList<FieldOption>> GetOptionsAsync(BlockField field, BlockNode node, CancellationToken cancellationToken = default)
@@ -92,16 +92,16 @@ public sealed class ColumnsBlock : BlockDefinition
         }
 
         int count = CountOf(node);
-        var options = new List<FieldOption> { new(string.Empty, "Equal") };
+        var options = new List<FieldOption> { new(string.Empty, PageKrafterText.Get(PageKrafterStrings.Fields.Equal)) };
         if (Presets.TryGetValue(count, out var presets))
         {
-            options.AddRange(presets.Where(preset => preset.Label != "Equal").Select(preset => new FieldOption(preset.Value, $"{preset.Label} ({preset.Value})")));
+            options.AddRange(presets.Where(preset => preset.Label != PageKrafterStrings.Fields.Equal).Select(preset => new FieldOption(preset.Value, PageKrafterText.Get(preset.Label, preset.Value))));
         }
 
         string current = node.Get("widths") ?? string.Empty;
         if (current.Length > 0 && options.All(option => option.Value != current))
         {
-            options.Add(new FieldOption(current, $"Custom ({current})"));
+            options.Add(new FieldOption(current, PageKrafterText.Get(PageKrafterStrings.Fields.Custom, current)));
         }
 
         return Task.FromResult<IReadOnlyList<FieldOption>>(options);

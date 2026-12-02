@@ -12,7 +12,7 @@ public sealed partial class VideoBlock : BlockDefinition
     public override string Type => BlockTypes.Video;
 
     /// <inheritdoc/>
-    public override string Label => "Video";
+    public override string Label => PageKrafterStrings.Blocks.Video;
 
     /// <inheritdoc/>
     public override string Category => BlockCategories.Media;
@@ -26,8 +26,8 @@ public sealed partial class VideoBlock : BlockDefinition
     /// <inheritdoc/>
     public override IReadOnlyList<BlockField> Fields { get; } =
     [
-        BlockField.Url("url", "Video link") with { FilePicker = FilePickerKind.Video, HelpText = "A YouTube or Vimeo link, or a direct link to an .mp4 or .webm file." },
-        BlockField.Select("aspect", "Aspect ratio", "16:9", ("16:9", "16:9"), ("4:3", "4:3"), ("1:1", "Square"), ("21:9", "21:9")),
+        BlockField.Url("url", PageKrafterStrings.Fields.VideoLink) with { FilePicker = FilePickerKind.Video, HelpText = PageKrafterStrings.Fields.VideoHelp },
+        BlockField.Select("aspect", PageKrafterStrings.Fields.Aspect, "16:9", ("16:9", "16:9"), ("4:3", "4:3"), ("1:1", PageKrafterStrings.Fields.Square), ("21:9", "21:9")),
     ];
 
     /// <summary>The YouTube or Vimeo embed address for a watch, share, short, live, or player link. YouTube uses the nocookie host.</summary>
@@ -66,7 +66,7 @@ public sealed partial class VideoBlock : BlockDefinition
         string player;
         if (embed is not null)
         {
-            player = $"""<iframe src="{Html.Encode(embed)}" title="Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>""";
+            player = $"""<iframe src="{Html.Encode(embed)}" title="{Html.Encode(PageKrafterText.Get(PageKrafterStrings.Chrome.VideoTitle))}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>""";
         }
         else if (FilePattern().IsMatch(url))
         {
@@ -75,7 +75,7 @@ public sealed partial class VideoBlock : BlockDefinition
         else
         {
             return ValueTask.FromResult(context.IsEditor
-                ? """<div class="pk-missing">Paste a YouTube or Vimeo link in the settings.</div>"""
+                ? $"""<div class="pk-missing">{Html.Encode(PageKrafterText.Get(PageKrafterStrings.Chrome.VideoMissing))}</div>"""
                 : string.Empty);
         }
 

@@ -44,9 +44,9 @@ internal static class CanvasDocument
     private const string AssetRoot = "/_content/PageKrafter.Components/";
 
     // Bumped when the editor assets change, so a browser does not keep an older stylesheet at the same address.
-    private static readonly string AssetVersion = typeof(CanvasDocument).Assembly.GetName().Version?.ToString() ?? "1";
+    private static readonly string AssetVersion = (typeof(CanvasDocument).Assembly.GetName().Version?.ToString() ?? "1") + ".2";
 
-    public static string Build(string bodyHtml, DocumentMode mode, string baseUri, IEnumerable<string> styles, string? headHtml)
+    public static string Build(string bodyHtml, DocumentMode mode, string baseUri, IEnumerable<string> styles, string? headHtml, IReadOnlyDictionary<string, string>? text = null)
     {
         var links = new System.Text.StringBuilder();
         if (mode == DocumentMode.Web)
@@ -73,6 +73,7 @@ internal static class CanvasDocument
             </head>
             <body class="pk-canvas {modeClass}">
             <div id="pk-canvas-root">{bodyHtml}</div>
+            <script type="application/json" id="pk-text">{System.Text.Json.JsonSerializer.Serialize(text ?? new Dictionary<string, string>())}</script>
             <script src="{AssetRoot}pagekrafter-canvas.js?v={AssetVersion}"></script>
             </body>
             </html>

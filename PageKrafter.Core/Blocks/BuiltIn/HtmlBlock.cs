@@ -7,7 +7,7 @@ public sealed class HtmlBlock : BlockDefinition
     public override string Type => BlockTypes.Html;
 
     /// <inheritdoc/>
-    public override string Label => "HTML";
+    public override string Label => PageKrafterStrings.Blocks.Html;
 
     /// <inheritdoc/>
     public override string Category => BlockCategories.Advanced;
@@ -16,17 +16,17 @@ public sealed class HtmlBlock : BlockDefinition
     public override string Icon => BlockIcons.Html;
 
     /// <inheritdoc/>
-    public override string Description => "Custom markup. Scripts are removed.";
+    public override string Description => PageKrafterStrings.Blocks.HtmlDescription;
 
     /// <inheritdoc/>
     public override DocumentMode Modes => DocumentMode.All;
 
     /// <inheritdoc/>
-    public override IReadOnlyList<BlockField> Fields { get; } =
+    public override IReadOnlyList<BlockField> Fields =>
     [
-        BlockField.Html("html", "HTML", """<div style="padding:16px;border:1px dashed #94a3b8;text-align:center">Custom HTML</div>""") with
+        BlockField.Html("html", PageKrafterStrings.Fields.HtmlMarkup, PageKrafterText.Get(PageKrafterStrings.Samples.CustomHtml)) with
         {
-            HelpText = "Scripts, iframes and event handlers are removed.",
+            HelpText = PageKrafterStrings.Fields.HtmlHelp,
             AcceptsTokens = true,
         },
     ];

@@ -18,7 +18,7 @@ public partial class TemplatePanel
 
     private static string Payload(PageTemplate template) => JsonSerializer.Serialize(new { kind = "template", templateId = template.Id });
 
-    private static string Tooltip(PageTemplate template) => template.Description.Length > 0 ? template.Description : template.Name;
+    private string Tooltip(PageTemplate template) => template.Description.Length > 0 ? template.Description : Editor.TemplateName(template);
 
     private static async Task OnKeyDownAsync(KeyboardEventArgs args, Func<Task> action)
     {

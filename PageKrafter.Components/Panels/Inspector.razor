@@ -2,8 +2,8 @@
     @if (Node is null)
     {
         <div class="pk-empty-state">
-            <p>Select a block on the page to change its settings.</p>
-            <button type="button" class="pk-btn" @onclick="() => Editor.SelectAsync(Editor.Session.Document.Root.Id)">@Icons.Settings<span>Page settings</span></button>
+            <p>@Editor.Text(PageKrafterStrings.Chrome.SelectBlock)</p>
+            <button type="button" class="pk-btn" @onclick="() => Editor.SelectAsync(Editor.Session.Document.Root.Id)">@Icons.Settings<span>@Editor.Text(PageKrafterStrings.Chrome.PageSettings)</span></button>
         </div>
     }
     else
@@ -11,31 +11,31 @@
         <div class="pk-inspector-head">
             <span class="pk-inspector-icon">@((MarkupString)(Definition?.Icon ?? BlockIcons.Square))</span>
             <div class="pk-inspector-title">
-                <strong>@(Definition?.Label ?? Node.Type)</strong>
+                <strong>@Editor.Text(Definition?.Label ?? Node.Type)</strong>
                 @if (Definition?.Description is { Length: > 0 } description)
                 {
-                    <small>@description</small>
+                    <small>@Editor.Text(description)</small>
                 }
             </div>
         </div>
 
         @if (!IsRoot)
         {
-            <div class="pk-inspector-actions" role="toolbar" aria-label="Block actions">
-                <button type="button" class="pk-icon-btn" title="Select parent (Esc)" aria-label="Select parent" @onclick='() => Editor.RunCommandAsync("parent", Node.Id)'>@Icons.Parent</button>
-                <button type="button" class="pk-icon-btn" title="Move up (Ctrl+↑)" aria-label="Move up" @onclick='() => Editor.RunCommandAsync("up", Node.Id)'>@Icons.Up</button>
-                <button type="button" class="pk-icon-btn" title="Move down (Ctrl+↓)" aria-label="Move down" @onclick='() => Editor.RunCommandAsync("down", Node.Id)'>@Icons.Down</button>
-                <button type="button" class="pk-icon-btn" title="Duplicate (Ctrl+D)" aria-label="Duplicate" @onclick='() => Editor.RunCommandAsync("duplicate", Node.Id)'>@Icons.Copy</button>
-                <button type="button" class="pk-icon-btn" title="Save as template" aria-label="Save as template" @onclick='() => Editor.RunCommandAsync("save-template", Node.Id)'>@Icons.Star</button>
+            <div class="pk-inspector-actions" role="toolbar" aria-label="@Editor.Text(PageKrafterStrings.Chrome.BlockActions)">
+                <button type="button" class="pk-icon-btn" title="@Editor.Text(PageKrafterStrings.Chrome.SelectParentTip)" aria-label="@Editor.Text(PageKrafterStrings.Chrome.SelectParent)" @onclick='() => Editor.RunCommandAsync("parent", Node.Id)'>@Icons.Parent</button>
+                <button type="button" class="pk-icon-btn" title="@Editor.Text(PageKrafterStrings.Chrome.MoveUpTip)" aria-label="@Editor.Text(PageKrafterStrings.Chrome.MoveUp)" @onclick='() => Editor.RunCommandAsync("up", Node.Id)'>@Icons.Up</button>
+                <button type="button" class="pk-icon-btn" title="@Editor.Text(PageKrafterStrings.Chrome.MoveDownTip)" aria-label="@Editor.Text(PageKrafterStrings.Chrome.MoveDown)" @onclick='() => Editor.RunCommandAsync("down", Node.Id)'>@Icons.Down</button>
+                <button type="button" class="pk-icon-btn" title="@Editor.Text(PageKrafterStrings.Chrome.DuplicateTip)" aria-label="@Editor.Text(PageKrafterStrings.Chrome.Duplicate)" @onclick='() => Editor.RunCommandAsync("duplicate", Node.Id)'>@Icons.Copy</button>
+                <button type="button" class="pk-icon-btn" title="@Editor.Text(PageKrafterStrings.Chrome.SaveAsTemplate)" aria-label="@Editor.Text(PageKrafterStrings.Chrome.SaveAsTemplate)" @onclick='() => Editor.RunCommandAsync("save-template", Node.Id)'>@Icons.Star</button>
                 @if (ShowTokenButton)
                 {
-                    <button type="button" class="pk-icon-btn@(tokensOpen ? " is-active" : null)" title="Insert token" aria-label="Insert token" aria-haspopup="menu" aria-expanded="@(tokensOpen ? "true" : "false")" aria-pressed="@(tokensOpen ? "true" : "false")" data-pk-token-action @onclick="ToggleTokens">@Icons.Tokens</button>
+                    <button type="button" class="pk-icon-btn@(tokensOpen ? " is-active" : null)" title="@Editor.Text(PageKrafterStrings.Chrome.InsertToken)" aria-label="@Editor.Text(PageKrafterStrings.Chrome.InsertToken)" aria-haspopup="menu" aria-expanded="@(tokensOpen ? "true" : "false")" aria-pressed="@(tokensOpen ? "true" : "false")" data-pk-token-action @onclick="ToggleTokens">@Icons.Tokens</button>
                 }
-                <button type="button" class="pk-icon-btn pk-danger" title="Delete (Del)" aria-label="Delete" @onclick='() => Editor.RunCommandAsync("delete", Node.Id)'>@Icons.Trash</button>
+                <button type="button" class="pk-icon-btn pk-danger" title="@Editor.Text(PageKrafterStrings.Chrome.DeleteTip)" aria-label="@Editor.Text(PageKrafterStrings.Chrome.Delete)" @onclick='() => Editor.RunCommandAsync("delete", Node.Id)'>@Icons.Trash</button>
                 @if (ShowTokenButton && tokensOpen)
                 {
-                    <div class="pk-token-panel" role="menu" aria-label="Tokens">
-                        <p class="pk-token-hint">Insert at the cursor</p>
+                    <div class="pk-token-panel" role="menu" aria-label="@Editor.Text(PageKrafterStrings.Chrome.Tokens)">
+                        <p class="pk-token-hint">@Editor.Text(PageKrafterStrings.Chrome.InsertAtCursor)</p>
                         @foreach (var token in Editor.TokenChoices)
                         {
                             <button type="button" class="pk-token-option" role="menuitem" data-pk-token-action @onclick="() => InsertTokenAsync(token)">
@@ -53,14 +53,14 @@
 
         @if (Definition is null)
         {
-            <p class="pk-empty">This block type isn't registered, so it can't be edited. It is kept in the page.</p>
+            <p class="pk-empty">@Editor.Text(PageKrafterStrings.Chrome.UnknownBlock)</p>
         }
         else
         {
             foreach (var group in Groups)
             {
                 <details class="pk-group" open="@(group.Name != FieldGroups.Advanced)" @key="group.Name">
-                    <summary class="pk-group-title">@group.Name</summary>
+                    <summary class="pk-group-title">@Editor.GroupName(group.Name)</summary>
                     <div class="pk-fields">
                         @if (group.UseCustomEditor)
                         {

@@ -64,12 +64,16 @@ public sealed class PageRenderer(BlockRegistry registry, IHtmlContentSanitizer s
         var definition = registry.Find(node.Type);
         if (definition is null)
         {
-            return editor ? Placeholder(node, node.Type, $"Unknown block \"{node.Type}\". It is kept in the page but not shown.") : string.Empty;
+            return editor ? Placeholder(node, node.Type, PageKrafterText.Get(PageKrafterStrings.Chrome.UnknownKept, node.Type)) : string.Empty;
         }
 
         if (!definition.Modes.HasFlag(document.Mode))
         {
-            return editor ? Placeholder(node, definition.Label, $"{definition.Label} isn't available in {document.Mode.ToString().ToLowerInvariant()} documents.") : string.Empty;
+            string name = Show(definition.Label);
+            string message = PageKrafterText.Get(
+                document.Mode == DocumentMode.Email ? PageKrafterStrings.Chrome.NotInEmail : PageKrafterStrings.Chrome.NotInWeb,
+                name);
+            return editor ? Placeholder(node, name, message) : string.Empty;
         }
 
         var context = new BlockRenderContext(this, node, definition, document, options, depth, services, sanitizer, cancellationToken);
@@ -80,7 +84,8 @@ public sealed class PageRenderer(BlockRegistry registry, IHtmlContentSanitizer s
         }
         catch (Exception ex) when (editor && ex is not OperationCanceledException)
         {
-            return Placeholder(node, definition.Label, $"{definition.Label} couldn't be shown: {ex.Message}");
+            string failed = Show(definition.Label);
+            return Placeholder(node, failed, PageKrafterText.Get(PageKrafterStrings.Chrome.CouldNotShow, failed, ex.Message));
         }
 
         var styles = definition.UsesCommonStyles
@@ -95,7 +100,8 @@ public sealed class PageRenderer(BlockRegistry registry, IHtmlContentSanitizer s
 
         if (editor)
         {
-            attributes.AddRange(EditorAttributes(node, definition.Label));
+            string label = Show(definition.Label);
+            attributes.AddRange(EditorAttributes(node, label));
             if (ReferenceEquals(node, document.Root))
             {
                 attributes.Add(("data-pk-root", string.Empty));
@@ -103,7 +109,7 @@ public sealed class PageRenderer(BlockRegistry registry, IHtmlContentSanitizer s
 
             if (string.IsNullOrWhiteSpace(html))
             {
-                return Placeholder(node, definition.Label, definition.Label, "pk-empty-block");
+                return Placeholder(node, label, label, "pk-empty-block");
             }
         }
 
@@ -119,6 +125,9 @@ public sealed class PageRenderer(BlockRegistry registry, IHtmlContentSanitizer s
             ? rewritten
             : editor ? StartTagRewriter.Apply($"<div class=\"pk-wrap\">{html}</div>", cssClass, style, attributes)! : html;
     }
+
+    private static string Show(string value) =>
+        value.StartsWith(PageKrafterStrings.Prefix, StringComparison.Ordinal) ? PageKrafterText.Get(value) : value;
 
     private static IEnumerable<(string Name, string Value)> EditorAttributes(BlockNode node, string label) =>
     [

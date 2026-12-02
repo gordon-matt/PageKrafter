@@ -7,7 +7,7 @@ public sealed class DividerBlock : BlockDefinition
     public override string Type => BlockTypes.Divider;
 
     /// <inheritdoc/>
-    public override string Label => "Divider";
+    public override string Label => PageKrafterStrings.Blocks.Divider;
 
     /// <inheritdoc/>
     public override string Icon => BlockIcons.Divider;
@@ -21,11 +21,11 @@ public sealed class DividerBlock : BlockDefinition
     /// <inheritdoc/>
     public override IReadOnlyList<BlockField> Fields { get; } =
     [
-        BlockField.Color("lineColor", "Line color", "#d0d5dd", FieldGroups.Content),
-        BlockField.Text("thickness", "Thickness", "1px"),
-        BlockField.Select("lineStyle", "Style", "solid", ("solid", "Solid"), ("dashed", "Dashed"), ("dotted", "Dotted")),
-        BlockField.Text("width", "Width", "100%"),
-        BlockField.Text("spacing", "Space above and below", "16px"),
+        BlockField.Color("lineColor", PageKrafterStrings.Fields.LineColor, "#d0d5dd", FieldGroups.Content),
+        BlockField.Text("thickness", PageKrafterStrings.Fields.Thickness, "1px"),
+        BlockField.Select("lineStyle", PageKrafterStrings.Fields.LineStyle, "solid", ("solid", PageKrafterStrings.Fields.Solid), ("dashed", PageKrafterStrings.Fields.Dashed), ("dotted", PageKrafterStrings.Fields.Dotted)),
+        BlockField.Text("width", PageKrafterStrings.Fields.DividerWidth, "100%"),
+        BlockField.Text("spacing", PageKrafterStrings.Fields.Spacing, "16px"),
     ];
 
     /// <inheritdoc/>

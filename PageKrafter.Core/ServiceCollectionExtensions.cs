@@ -13,11 +13,14 @@ public static class ServiceCollectionExtensions
         /// Use this where pages are only rendered, such as a public site. The editor's <c>AddPageKrafter</c> calls it.
         /// A sanitizer, template store, registry, renderer, or file-root provider the host already registered is left in place.
         /// Register a file-root provider before this call so each tenant can open its own folder.
+        /// <c>AddLocalize(isLibrary: true)</c> supplies the language packs when the host has no localizer.
+        /// A host <c>AddLocalize</c> replaces that localizer, and a missing <c>PageKrafter/</c> key still falls back to the pack.
         /// </summary>
         /// <param name="configure">Adjusts the options. <see langword="null"/> keeps the defaults.</param>
         /// <returns>The same service collection.</returns>
         public IServiceCollection AddPageKrafterCore(Action<PageKrafterOptions>? configure = null)
         {
+            services.AddLocalize(isLibrary: true);
             services.AddOptions<PageKrafterOptions>();
             if (configure is not null)
             {

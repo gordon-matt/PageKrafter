@@ -36,15 +36,15 @@ public static class CommonStyles
     /// <summary>The shared inspector fields. Visibility is offered for web documents only.</summary>
     public static IReadOnlyList<BlockField> Fields { get; } =
     [
-        BlockField.Text(Padding, "Padding", group: FieldGroups.Style) with { Placeholder = "e.g. 16px or 16px 24px" },
-        BlockField.Text(Margin, "Margin", group: FieldGroups.Style) with { Placeholder = "e.g. 0 0 24px" },
-        BlockField.Color(Background, "Background"),
-        BlockField.Color(Color, "Text color"),
-        BlockField.Select(Align, "Alignment", string.Empty, (string.Empty, "Default"), ("left", "Left"), ("center", "Center"), ("right", "Right"), ("justify", "Justify")) with { Group = FieldGroups.Style },
-        BlockField.Text(Radius, "Corner radius", group: FieldGroups.Style) with { Placeholder = "e.g. 8px" },
-        BlockField.Text(CssClass, "CSS classes", group: FieldGroups.Advanced) with { HelpText = "Classes from your site's stylesheet." },
-        BlockField.Text(Anchor, "Anchor ID", group: FieldGroups.Advanced) with { HelpText = "Lets links jump to this block with #id." },
-        BlockField.Select(Hide, "Visibility", string.Empty, (string.Empty, "Always visible"), ("mobile", "Hide on mobile"), ("desktop", "Hide on desktop")) with { Group = FieldGroups.Advanced, Modes = DocumentMode.Web },
+        BlockField.Text(Padding, PageKrafterStrings.Fields.Padding, group: FieldGroups.Style) with { Placeholder = PageKrafterStrings.Fields.PaddingHint },
+        BlockField.Text(Margin, PageKrafterStrings.Fields.Margin, group: FieldGroups.Style) with { Placeholder = PageKrafterStrings.Fields.MarginHint },
+        BlockField.Color(Background, PageKrafterStrings.Fields.Background),
+        BlockField.Color(Color, PageKrafterStrings.Fields.TextColor),
+        BlockField.Select(Align, PageKrafterStrings.Fields.Alignment, string.Empty, (string.Empty, PageKrafterStrings.Fields.AlignDefault), ("left", PageKrafterStrings.Fields.Left), ("center", PageKrafterStrings.Fields.Center), ("right", PageKrafterStrings.Fields.Right), ("justify", PageKrafterStrings.Fields.Justify)) with { Group = FieldGroups.Style },
+        BlockField.Text(Radius, PageKrafterStrings.Fields.Radius, group: FieldGroups.Style) with { Placeholder = PageKrafterStrings.Fields.RadiusHint },
+        BlockField.Text(CssClass, PageKrafterStrings.Fields.CssClasses, group: FieldGroups.Advanced) with { HelpText = PageKrafterStrings.Fields.CssHelp },
+        BlockField.Text(Anchor, PageKrafterStrings.Fields.Anchor, group: FieldGroups.Advanced) with { HelpText = PageKrafterStrings.Fields.AnchorHelp },
+        BlockField.Select(Hide, PageKrafterStrings.Fields.Visibility, string.Empty, (string.Empty, PageKrafterStrings.Fields.AlwaysVisible), ("mobile", PageKrafterStrings.Fields.HideMobile), ("desktop", PageKrafterStrings.Fields.HideDesktop)) with { Group = FieldGroups.Advanced, Modes = DocumentMode.Web },
     ];
 
     internal static ResolvedStyles Resolve(BlockNode node, DocumentMode mode, IReadOnlyCollection<string> skip)
