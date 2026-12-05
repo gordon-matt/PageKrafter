@@ -16,6 +16,9 @@ public partial class BuilderPage
     [Inject]
     private ToastService Toasts { get; set; } = default!;
 
+    [Inject]
+    private IStringLocalizer Localizer { get; set; } = default!;
+
     [Parameter, EditorRequired]
     public string Name { get; set; } = default!;
 
@@ -41,7 +44,9 @@ public partial class BuilderPage
     private async Task SaveAsync(PageDocument document)
     {
         await Pages.SaveAsync(Name, document);
-        status = $"Saved at {DateTime.Now:HH:mm:ss}";
-        Toasts.Success("Saved.");
+        status = Localizer[PageKrafterDemoStrings.SavedAt, DateTime.Now.ToString("HH:mm:ss")];
+        Toasts.Success(Localizer[PageKrafterDemoStrings.Saved]);
     }
+
+    private string OpenSavedText => Localizer[Mode == DocumentMode.Email ? PageKrafterDemoStrings.OpenSavedEmail : PageKrafterDemoStrings.OpenSavedPage];
 }

@@ -1,15 +1,16 @@
 @page "/preview/{Name}"
+@inject IStringLocalizer Localizer
 
-<PageTitle>Preview · PageKrafter</PageTitle>
+<PageTitle>@Localizer[PageKrafterDemoStrings.PreviewTitle]</PageTitle>
 
 <div class="demo-head">
     <div>
-        <h1>Saved @(email ? "email" : "page")</h1>
+        <h1>@SavedTitle</h1>
         <p>
-            This is the exported HTML, shown the way a site would show it.
+            @Localizer[PageKrafterDemoStrings.PreviewLead]
             @if (!email)
             {
-                <text>Content zone tokens have been swapped for the zone's content, as a host site would do when showing the page.</text>
+                <text> @Localizer[PageKrafterDemoStrings.PreviewZones]</text>
             }
         </p>
     </div>
@@ -17,9 +18,13 @@
 
 @if (html is null)
 {
-    <p class="demo-empty">Nothing has been saved yet. Open the builder and press Save.</p>
+    <p class="demo-empty">@Localizer[PageKrafterDemoStrings.NothingSaved]</p>
 }
 else
 {
-    <iframe class="demo-preview" title="Saved @(email ? "email" : "page")" srcdoc="@html"></iframe>
+    <iframe class="demo-preview" title="@SavedTitle" srcdoc="@html"></iframe>
+}
+
+@code {
+    private string SavedTitle => Localizer[email ? PageKrafterDemoStrings.SavedEmail : PageKrafterDemoStrings.SavedPage];
 }

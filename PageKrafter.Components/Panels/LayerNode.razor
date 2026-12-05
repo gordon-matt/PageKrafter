@@ -1,5 +1,5 @@
 <div class="pk-layer@(IsSelected ? " is-selected" : null)" role="treeitem" aria-selected="@(IsSelected ? "true" : "false")"
-     style="padding-left:@(Depth * 14 + 4)px" draggable="@(IsRoot ? "false" : "true")" data-pk-drag="@MovePayload" @onclick="SelectAsync">
+     style="padding-inline-start:@(Depth * 14 + 4)px" draggable="@(IsRoot ? "false" : "true")" data-pk-drag="@MovePayload" @onclick="SelectAsync">
     @if (HasChildren)
     {
         <button type="button" class="pk-layer-toggle@(expanded ? " is-open" : null)" aria-label="@Editor.Text(expanded ? PageKrafterStrings.Chrome.Collapse : PageKrafterStrings.Chrome.Expand)"
@@ -30,7 +30,7 @@
     {
         if (Slots.Count > 1)
         {
-            <div class="pk-layer-slot" style="padding-left:@((Depth + 1) * 14 + 24)px">@Editor.Text(slot.Label)</div>
+            <div class="pk-layer-slot" style="padding-inline-start:@((Depth + 1) * 14 + 24)px">@Editor.Text(slot.Label)</div>
         }
 
         foreach (var child in Node.ChildrenOf(slot.Name))

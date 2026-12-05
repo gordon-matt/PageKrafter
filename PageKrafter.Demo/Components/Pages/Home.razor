@@ -1,8 +1,12 @@
 @page "/"
+@inject IStringLocalizer Localizer
 
-<PageTitle>Page builder · PageKrafter</PageTitle>
+<PageTitle>@Text(PageKrafterDemoStrings.PageBuilderTitle)</PageTitle>
 
-<BuilderPage Name="home" Mode="DocumentMode.Web" Title="Page builder">
-    Drag blocks or section templates onto the page, then click a block to edit it. The <strong>CMS</strong>
-    group shows a host-defined content zone block, and <strong>Demo</strong> holds a callout written as a Razor component.
+<BuilderPage Name="home" Mode="DocumentMode.Web" Title="@Text(PageKrafterDemoStrings.PageBuilder)">
+    @((MarkupString)Localizer[PageKrafterDemoStrings.PageBuilderIntro, Text(PageKrafterDemoStrings.CategoryCms), Text(PageKrafterDemoStrings.CategoryDemo)].Value)
 </BuilderPage>
+
+@code {
+    private string Text(string key) => Localizer[key];
+}

@@ -495,7 +495,7 @@ textarea.pk-input {
     align-items: center;
     gap: 4px;
     min-height: 30px;
-    padding-right: 6px;
+    padding-inline-end: 6px;
     cursor: pointer;
     user-select: none;
 }
@@ -526,6 +526,10 @@ textarea.pk-input {
     width: 12px;
     height: 12px;
     transition: transform .15s;
+}
+
+[dir="rtl"] .pk-layer-toggle svg {
+    transform: rotate(180deg);
 }
 
 .pk-layer-toggle.is-open svg {
@@ -563,7 +567,7 @@ textarea.pk-input {
 .pk-layer-actions {
     display: inline-flex;
     flex: 0 0 auto;
-    margin-left: auto;
+    margin-inline-start: auto;
     visibility: hidden;
 }
 

@@ -1,16 +1,19 @@
 @page "/email"
+@inject IStringLocalizer Localizer
 
-<PageTitle>Email builder · PageKrafter</PageTitle>
+<PageTitle>@Text(PageKrafterDemoStrings.EmailBuilderTitle)</PageTitle>
 
-<BuilderPage Name="newsletter" Mode="DocumentMode.Email" Title="Email builder" Tokens="tokens">
-    The same blocks render as tables with inline styles, so the result works in email clients. Web-only blocks are left out of the palette.
+<BuilderPage Name="newsletter" Mode="DocumentMode.Email" Title="@Text(PageKrafterDemoStrings.EmailBuilder)" Tokens="Tokens">
+    @Text(PageKrafterDemoStrings.EmailBuilderIntro)
 </BuilderPage>
 
 @code {
-    private static readonly EditorToken[] tokens =
+    private string Text(string key) => Localizer[key];
+
+    private EditorToken[] Tokens =>
     [
-        new("{{FIRST_NAME}}", "Given name"),
-        new("{{LAST_NAME}}", "Family name"),
-        new("{{DATE_OF_BIRTH}}", "Date of birth"),
+        new("{{FIRST_NAME}}", Text(PageKrafterDemoStrings.GivenName)),
+        new("{{LAST_NAME}}", Text(PageKrafterDemoStrings.FamilyName)),
+        new("{{DATE_OF_BIRTH}}", Text(PageKrafterDemoStrings.DateOfBirth)),
     ];
 }
